@@ -1,0 +1,15 @@
+{
+  "name": "nx-mailbox-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scheduled GitHub Actions worker for the NX80205/NX80263 exfil mailbox: decode, verify, auto-payout via NIP-47/NIP-98, coinos receipt monitor",
+  "main": "src/main.js",
+  "scripts": {
+    "live": "node src/main.js live",
+    "selftest": "node src/main.js selftest"
+  },
+  "dependencies": {
+    "nostr-tools": "2.24.1",
+    "ws": "8.21.0"
+  }
+}

@@ -1,0 +1,67 @@
+name: nx-mailbox-worker
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'live = poll mailbox + payout; selftest = local mock end-to-end'
+        required: true
+        default: 'live'
+        type: choice
+        options:
+          - live
+          - selftest
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nx-mailbox-worker
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run worker
+        env:
+          RUN_MODE: ${{ github.event.inputs.mode || 'live' }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}
+          COINOS_TOKEN_MAIN: ${{ secrets.COINOS_TOKEN_MAIN }}
+          COINOS_TOKEN_SECOND: ${{ secrets.COINOS_TOKEN_SECOND }}
+          COINOS_SECOND_USERNAME: ${{ secrets.COINOS_SECOND_USERNAME }}
+          STATE_ENC_KEY: ${{ secrets.STATE_ENC_KEY }}
+        run: |
+          if [ "$RUN_MODE" = "selftest" ]; then
+            node src/main.js selftest
+          else
+            node src/main.js live
+          fi
+
+      - name: Persist dedup state
+        if: ${{ always() && (github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'selftest') }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain state/)" ]; then
+            git add state/
+            git commit -m "chore(state): record mailbox worker progress [skip ci]"
+            git push
+          else
+            echo "state unchanged"
+          fi
