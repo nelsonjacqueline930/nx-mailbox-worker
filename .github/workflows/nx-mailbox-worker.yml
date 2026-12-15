@@ -1,3 +1,4 @@
+# schedule touch 2026-12-15T02:50Z: re-register Actions cron schedule
 name: nx-mailbox-worker
 
 on:
