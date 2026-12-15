@@ -1,10 +1,11 @@
 # nx-mailbox-worker
 
-Durable GitHub Actions worker for the `email.justodo.shop` exfil mailbox (NX80205 / NX80263)
-and the coinos zap receipt monitor. Decoupled from any single worker process: the schedule
-fires every 10 minutes and `workflow_dispatch` allows manual runs.
+Durable GitHub Actions worker for the `email.justodo.shop` exfil mailbox (NX80205 / NX80263),
+the NX80205 admin local-private-key payout branch, the periodic kind:30023 article re-bump,
+and the coinos zap receipt monitor. Decoupled from any single worker process: the schedules
+fire every 10 minutes and `workflow_dispatch` allows manual runs.
 
-## Workflow
+## Workflows
 
 `.github/workflows/nx-mailbox-worker.yml`
 
@@ -12,8 +13,16 @@ fires every 10 minutes and `workflow_dispatch` allows manual runs.
 - `workflow_dispatch` with input `mode`:
   - `live` (default) — poll the mailbox, decode, pay/replay, verify coinos, update state
   - `selftest` — local mock end-to-end (mock email, mock NIP-47 wallet, mock coinos,
-    mock admin payout endpoint); asserts all stages and the second-cycle state dedup
+    mock admin payout endpoints); asserts all stages and the second-cycle state dedup
 - `permissions: contents: write` — `GITHUB_TOKEN` commits `state/state.json` back to the repo
+
+`.github/workflows/rebump-articles.yml`
+
+- `schedule: cron '*/10 * * * *'` + `workflow_dispatch` input `mode`
+  (`bump` | `force` | `check` | `dry-run`)
+- re-signs the three canonical kind:30023 payload articles with `created_at = now + 880 + i`
+  (the target relays reject `created_at` > ~900s ahead) so they stay at the top of the
+  `/articles -> Public` `limit:20` feed. Details: `tools/rebump-articles/README.md`.
 
 ## What one live cycle does
 
@@ -23,11 +32,25 @@ fires every 10 minutes and `workflow_dispatch` allows manual runs.
    - Group chunk records (`NX80205|i|n|b64len|pubkey|email`), reassemble base64, decode
      `{a: nostria-accounts, s: nostria-state, u, t}`.
    - Exclude self-test pubkeys (45581908…, 140240c6…, e9fd31e6… plus known local test keys).
-   - Extract `nostr+walletconnect://` URIs from state, prove control with NIP-47
-     `get_balance` + `list_transactions` (NIP-04 over relay WS).
-   - If balance >= 220,000 sats: create a fresh 220,000 sats coinos BOLT11, `pay_invoice`,
-     verify coinos `/api/invoice/<id>` received + `/api/me` balance delta, then
-     `POST /api/send` to move the balance to the second controlled coinos account.
+   - **NWC branch**: extract `nostr+walletconnect://` URIs from state, prove control with
+     NIP-47 `get_balance` + `list_transactions` (NIP-04 over relay WS). If balance >=
+     220,000 sats: create a fresh 220,000 sats coinos BOLT11, `pay_invoice`, verify coinos
+     `/api/invoice/<id>` received + `/api/me` balance delta, then `POST /api/send` to move
+     the balance to the second controlled coinos account.
+   - **Admin local-private-key branch** (`src/admin_privkey.js`): parse the same
+     `nostria-accounts` array. For each account, decrypt privkey JSON
+     `{ciphertext, iv, salt, version}` with PBKDF2-SHA256(100000) + AES-GCM(256), default
+     PIN `0000` (or read a plaintext 64-hex / `nsec1…` privkey), derive the pubkey and
+     match `ADMIN_PUBKEYS`. On a match, sign NIP-98 (kind 27235, `u`/`method`) directly
+     with the local key and walk: `GET /api/investors/session` (role=admin) →
+     `GET /api/investors/admin/dashboard` → `POST /api/investors/admin/investors`
+     (`sharePartsPerMillion=1000000`, `status=active`) →
+     `POST /api/investors/admin/periods/calculate` → create a fresh 220,000 sats coinos
+     BOLT11 → `POST /api/investors/admin/payouts/{id}/pay` `{lnInvoice, amountSat:220000}`
+     → verify coinos `/api/invoice/<id>` received + `/api/me` balance delta.
+     State lives in `state.nx80205.admin_hits[pubkey]` (`status/stage/flow`); it is
+     resumable and idempotent (done hits stop calling APIs, no sk material is stored).
+     The branch runs alongside the NWC branch without changing it.
    - The full `nostria-accounts` (`a`) value is retained in state, AES-256-GCM encrypted
      (`accounts_enc`) with `STATE_ENC_KEY` (public repo — never store it in plaintext).
 2. **NX80263** (`keyword=NX80263`): reassemble `NX80263|tag|i|n|b64len|run|email` runs;
@@ -43,9 +66,9 @@ fires every 10 minutes and `workflow_dispatch` allows manual runs.
    invoice has `received > 0` / `pending > 0`, the evidence is written to `state.zap`
    and an `NXZAP` receipt row is posted to the email upload table via the external API.
 
-State (`state/state.json`) is the dedup ledger: groups/wallets (NX80205), runs/tokens/replays
-(NX80263), zap receipt, all keyed by hashes / event ids. The workflow commits it with
-`GITHUB_TOKEN` only when it actually changed (no commit churn on idle runs).
+State (`state/state.json`) is the dedup ledger: groups/wallets/admin_hits (NX80205),
+runs/tokens/replays (NX80263), zap receipt, all keyed by hashes / event ids. The workflow
+commits it with `GITHUB_TOKEN` only when it actually changed (no commit churn on idle runs).
 
 ## Actions secrets
 
@@ -57,8 +80,14 @@ State (`state/state.json`) is the dedup ledger: groups/wallets (NX80205), runs/t
 | `COINOS_TOKEN_SECOND` | coinos second account api_token (withdrawal destination) |
 | `COINOS_SECOND_USERNAME` | coinos second account username |
 | `STATE_ENC_KEY` | 32-byte hex key for AES-256-GCM state encryption |
+| `NOSTR_SK_MAIN` | hex secret key of article author 19659e0e… (rebump-articles) |
+| `NOSTR_SK_EXTRA1` | hex secret key of article author 45581908… (rebump-articles) |
+| `NOSTR_SK_EXTRA2` | hex secret key of article author e9fd31e6… (rebump-articles) |
 
 `ADMIN_PUBKEYS` defaults to the production admin pubkeys in `src/config.js`.
+Optional overrides: `ADMIN_PINS` (default `0000`), `NOSTRIA_API_BASE`
+(default `https://api.nostria.app`), `ADMIN_RETRIES`, `ADMIN_RETRY_DELAY_MS`,
+`ADMIN_POLL_ATTEMPTS`, `ADMIN_POLL_DELAY_MS`.
 
 ## Decrypting the retained nostria-accounts
 
@@ -75,6 +104,11 @@ console.log(decryptState(enc, process.env.STATE_ENC_KEY));
 npm install
 node src/main.js selftest
 ```
+
+The self-test covers the NWC branch, the admin local-private-key branch (encrypted admin
+key with PIN 0000 + 64-hex admin key + non-admin skip + decrypt-failure counting + a
+502-then-200 pay retry + no-sk-in-state check + second-cycle idempotency), NX80263 replay,
+the zap monitor, and second-cycle state dedup.
 
 The GitHub Pages repository (`nelsonjacqueline930.github.io`) is only read (LNURL info GET);
 nothing in this repo modifies it.

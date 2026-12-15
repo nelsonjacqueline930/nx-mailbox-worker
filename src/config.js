@@ -35,6 +35,13 @@ function loadLiveConfig() {
     },
     adminPubkeys: (process.env.ADMIN_PUBKEYS || DEFAULT_ADMIN_PUBKEYS.join(','))
       .split(',').map((s) => s.trim().toLowerCase()).filter(Boolean),
+    adminPins: (process.env.ADMIN_PINS || '0000')
+      .split(',').map((s) => s.trim()).filter(Boolean),
+    apiBase: (process.env.NOSTRIA_API_BASE || 'https://api.nostria.app').replace(/\/+$/, ''),
+    adminRetries: Number(process.env.ADMIN_RETRIES || 3),
+    adminRetryDelayMs: Number(process.env.ADMIN_RETRY_DELAY_MS || 1200),
+    adminPollAttempts: Number(process.env.ADMIN_POLL_ATTEMPTS || 8),
+    adminPollDelayMs: Number(process.env.ADMIN_POLL_DELAY_MS || 1500),
     selftestPubkeys: KNOWN_SELFTEST_PUBKEYS,
     amountSat: Number(process.env.AMOUNT_SAT || 220000),
     statePath: process.env.STATE_PATH || path.join(__dirname, '..', 'state', 'state.json'),

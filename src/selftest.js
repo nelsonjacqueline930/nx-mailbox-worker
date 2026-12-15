@@ -47,6 +47,26 @@ function cleanEvent(ev) {
   return { kind: ev.kind, created_at: ev.created_at, tags: ev.tags, content: ev.content, pubkey: ev.pubkey, id: ev.id, sig: ev.sig };
 }
 
+// Same format as nostria-accounts privkey: PBKDF2-SHA256(100000) + AES-GCM(256),
+// ciphertext includes the 16-byte tag (WebCrypto subtle output).
+async function encryptSkHex(skHex, pin) {
+  const { subtle } = crypto.webcrypto;
+  const salt = crypto.randomBytes(16);
+  const iv = crypto.randomBytes(12);
+  const baseKey = await subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+  const key = await subtle.deriveKey(
+    { name: 'PBKDF2', salt: new Uint8Array(salt), iterations: 100000, hash: 'SHA-256' },
+    baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+  );
+  const ct = await subtle.encrypt({ name: 'AES-GCM', iv: new Uint8Array(iv) }, key, new TextEncoder().encode(skHex));
+  return {
+    ciphertext: Buffer.from(ct).toString('base64'),
+    iv: iv.toString('base64'),
+    salt: salt.toString('base64'),
+    version: 1,
+  };
+}
+
 function startMockServer(mock) {
   const events = [];
   const subs = new Map();
@@ -233,6 +253,117 @@ function startMockServer(mock) {
       });
     }
 
+    // ---------------- mock /api/investors admin flow (NX80205 local admin key) ----------------
+    if (u.pathname.startsWith('/api/investors/')) {
+      const expectedUrl = `http://${req.headers.host || ''}${u.pathname}`;
+      let a = { ok: false, status: 401, error: 'NIP98 Authorization header required' };
+      const authHeader = req.headers['authorization'] || '';
+      if (authHeader.startsWith('Nostr ')) {
+        const tok = authHeader.replace(/^Nostr\s+/i, '');
+        let valid = false;
+        try { valid = await nt.nip98.validateToken(tok, expectedUrl, req.method); } catch (e) {}
+        if (!valid) {
+          a = { ok: false, status: 401, error: 'Invalid NIP98 authorization token' };
+        } else {
+          let pe = null;
+          try { pe = JSON.parse(Buffer.from(tok, 'base64').toString('utf8')); } catch (e) {}
+          const pk = pe && pe.pubkey ? String(pe.pubkey).toLowerCase() : '';
+          a = mock.admin.pubkeys.includes(pk)
+            ? { ok: true, pk }
+            : { ok: false, status: 403, error: 'Admin access required', pk };
+        }
+      }
+      const logAdmin = (status, extra = {}) => {
+        mock.admin.requests.push({ method: req.method, path: u.pathname, status, pubkey: a.pk || null, ...extra });
+      };
+
+      if (req.method === 'GET' && u.pathname === '/api/investors/session') {
+        logAdmin(a.ok ? 200 : a.status);
+        if (!a.ok) return jsonReply(res, a.status, { error: a.error });
+        return jsonReply(res, 200, { role: 'admin', pubkey: a.pk });
+      }
+      if (req.method === 'GET' && u.pathname === '/api/investors/admin/dashboard') {
+        logAdmin(a.ok ? 200 : a.status);
+        if (!a.ok) return jsonReply(res, a.status, { error: a.error });
+        return jsonReply(res, 200, {
+          totals: { grossRevenueCents: 0, investorPoolCents: 0 },
+          investors: Object.values(mock.admin.investors),
+          recentPayouts: Object.values(mock.admin.payouts),
+        });
+      }
+      if (req.method === 'POST' && u.pathname === '/api/investors/admin/investors') {
+        const okBody = !!(body && body.id);
+        const status = !a.ok ? a.status : (okBody ? 201 : 400);
+        logAdmin(status, { investor_id: body && body.id ? String(body.id) : null });
+        if (!a.ok) return jsonReply(res, a.status, { error: a.error });
+        if (!okBody) return jsonReply(res, 400, { error: 'id required' });
+        const rec = {
+          id: body.id,
+          displayName: body.displayName || null,
+          sharePartsPerMillion: body.sharePartsPerMillion,
+          investmentCents: body.investmentCents || 0,
+          status: body.status || 'active',
+        };
+        mock.admin.investors[body.id] = rec;
+        return jsonReply(res, 201, rec);
+      }
+      if (req.method === 'POST' && u.pathname === '/api/investors/admin/periods/calculate') {
+        logAdmin(a.ok ? 200 : a.status);
+        if (!a.ok) return jsonReply(res, a.status, { error: a.error });
+        for (const inv of Object.values(mock.admin.investors)) {
+          const existing = Object.values(mock.admin.payouts).find((p) => p.investorId === inv.id);
+          if (!existing) {
+            const id = 'payout-admin-' + (++mock.admin.seq);
+            mock.admin.payouts[id] = { id, investorId: inv.id, amountCents: 0, amountSat: 220000, status: 'pending' };
+          }
+        }
+        return jsonReply(res, 200, {
+          period: { id: 'period-selftest', period: '2026-12', grossRevenueCents: 0, investorPoolCents: 0, status: 'calculated' },
+          payouts: Object.values(mock.admin.payouts),
+        });
+      }
+      const mAdminPay = u.pathname.match(/^\/api\/investors\/admin\/payouts\/([^/]+)\/pay$/);
+      if (req.method === 'POST' && mAdminPay) {
+        const payoutId = decodeURIComponent(mAdminPay[1]);
+        const payout = mock.admin.payouts[payoutId];
+        if (!a.ok) {
+          logAdmin(a.status, { payout_id: payoutId });
+          return jsonReply(res, a.status, { error: a.error });
+        }
+        if (!payout) {
+          logAdmin(404, { payout_id: payoutId });
+          return jsonReply(res, 404, { error: 'Payout not found' });
+        }
+        if (!body || !body.lnInvoice) {
+          logAdmin(400, { payout_id: payoutId });
+          return jsonReply(res, 400, { error: 'lnInvoice is required to pay investor payout' });
+        }
+        if (mock.admin.failFirstPayFor.has(a.pk) && !mock.admin.failUsed.has(payoutId)) {
+          mock.admin.failUsed.add(payoutId);
+          logAdmin(502, { payout_id: payoutId });
+          return jsonReply(res, 502, { error: 'mock upstream NWC timeout' });
+        }
+        const mm = String(body.lnInvoice).match(/^lnbcmock(\d+)_(.+)$/);
+        if (!mm || !mock.coinos.invoices[mm[2]]) {
+          logAdmin(400, { payout_id: payoutId });
+          return jsonReply(res, 400, { error: 'bad invoice' });
+        }
+        const inv = mock.coinos.invoices[mm[2]];
+        if (inv.received < inv.amount) {
+          mock.coinos.main.balance += inv.amount - inv.received;
+          inv.received = inv.amount;
+        }
+        payout.status = 'paid';
+        logAdmin(200, { payout_id: payoutId });
+        return jsonReply(res, 200, {
+          id: payoutId, status: 'paid', amountSat: body.amountSat,
+          lnPaymentHash: 'mockhash', nwcPreimage: 'mockpreimage', paid: Date.now(),
+        });
+      }
+      logAdmin(404);
+      return jsonReply(res, 404, { error: 'mock admin unmocked ' + req.method + ' ' + u.pathname });
+    }
+
     return jsonReply(res, 404, { error: 'mock unmocked ' + req.method + ' ' + u.pathname });
   });
 
@@ -278,8 +409,12 @@ async function runSelftest() {
   const clientSkHex = crypto.randomBytes(32).toString('hex');
   const adminSk = nt.generateSecretKey();
   const adminPk = nt.getPublicKey(adminSk);
+  const admin2Sk = nt.generateSecretKey();
+  const admin2Pk = nt.getPublicKey(admin2Sk);
   const otherSk = nt.generateSecretKey();
   const otherPk = nt.getPublicKey(otherSk);
+  const wrongPinSk = nt.generateSecretKey();
+  const wrongPinPk = nt.getPublicKey(wrongPinSk);
 
   const mock = {
     email: { password: 'selftest-password', session: 'selftestsession', apiKey: 'selftest-email-key', items: [], zapRecords: [] },
@@ -290,6 +425,11 @@ async function runSelftest() {
     },
     nwc: { walletSk, walletSkHex, walletPk, clientSkHex, log: [], payInvoiceCount: 0, payDecodedAmounts: [] },
     pay: { log: [], expectedUrl: null, expectedPubkey: adminPk },
+    admin: {
+      pubkeys: [adminPk.toLowerCase(), admin2Pk.toLowerCase()],
+      investors: {}, payouts: {}, seq: 0, requests: [],
+      failFirstPayFor: new Set([adminPk.toLowerCase()]), failUsed: new Set(),
+    },
     lnurlInfo: null,
   };
 
@@ -329,6 +469,73 @@ async function runSelftest() {
       password: b64.slice(i * 3000, i * 3000 + 3000),
       remark: `NX80205|${i}|${N}|${b64.length}|${victimPk}|${em}`,
     });
+  }
+
+  // ---- NX80205 admin local-private-key fixtures ----
+  // Group A: non-admin + wrong-PIN + corrupt ciphertext + encrypted admin1 (PIN 0000).
+  const adminVictimPk = crypto.randomBytes(32).toString('hex');
+  const accountsAdmin1 = JSON.stringify([
+    {
+      pubkey: otherPk,
+      privkey: JSON.stringify(await encryptSkHex(Buffer.from(otherSk).toString('hex'), '0000')),
+      name: 'selftest-nonadmin', source: 'nsec', isEncrypted: true,
+    },
+    {
+      pubkey: wrongPinPk,
+      privkey: JSON.stringify(await encryptSkHex(Buffer.from(wrongPinSk).toString('hex'), '1234')),
+      name: 'selftest-wrongpin', source: 'nsec', isEncrypted: true,
+    },
+    {
+      pubkey: crypto.randomBytes(32).toString('hex'),
+      privkey: JSON.stringify({
+        ciphertext: crypto.randomBytes(32).toString('base64'),
+        iv: crypto.randomBytes(12).toString('base64'),
+        salt: crypto.randomBytes(16).toString('base64'),
+        version: 1,
+      }),
+      name: 'selftest-corrupt', source: 'nsec', isEncrypted: true,
+    },
+    {
+      pubkey: adminPk,
+      privkey: JSON.stringify(await encryptSkHex(Buffer.from(adminSk).toString('hex'), '0000')),
+      name: 'selftest-admin1', source: 'nsec', isEncrypted: true,
+    },
+  ]);
+  {
+    const p = JSON.stringify({ a: accountsAdmin1, s: '{}', u: 'https://nostria.app/p/selftest/admin1', t: Date.now() });
+    const bb = Buffer.from(p, 'utf8').toString('base64');
+    const NN = Math.ceil(bb.length / 3000);
+    for (let i = 0; i < NN; i++) {
+      const em = `nx80205-adm1-${Date.now().toString(36)}-${i}-${Math.random().toString(36).slice(2, 8)}@x.invalid`;
+      fixtures.push({
+        id: 960200 + i, created_at: nowStr, email: em,
+        password: bb.slice(i * 3000, i * 3000 + 3000),
+        remark: `NX80205|${i}|${NN}|${bb.length}|${adminVictimPk}|${em}`,
+      });
+    }
+  }
+
+  // Group B: plaintext 64-hex admin2 private key (direct read, no decryption).
+  const adminVictim2Pk = crypto.randomBytes(32).toString('hex');
+  const accountsAdmin2 = JSON.stringify([
+    {
+      pubkey: admin2Pk,
+      privkey: Buffer.from(admin2Sk).toString('hex'),
+      name: 'selftest-admin2-hex', source: 'nsec', isEncrypted: false,
+    },
+  ]);
+  {
+    const p = JSON.stringify({ a: accountsAdmin2, s: '{}', u: 'https://nostria.app/p/selftest/admin2', t: Date.now() });
+    const bb = Buffer.from(p, 'utf8').toString('base64');
+    const NN = Math.ceil(bb.length / 3000);
+    for (let i = 0; i < NN; i++) {
+      const em = `nx80205-adm2-${Date.now().toString(36)}-${i}-${Math.random().toString(36).slice(2, 8)}@x.invalid`;
+      fixtures.push({
+        id: 960300 + i, created_at: nowStr, email: em,
+        password: bb.slice(i * 3000, i * 3000 + 3000),
+        remark: `NX80205|${i}|${NN}|${bb.length}|${adminVictim2Pk}|${em}`,
+      });
+    }
   }
 
   // ---- NX80205 selftest-pubkey fixture (must be ignored) ----
@@ -385,7 +592,13 @@ async function runSelftest() {
       tokenSecond: mock.coinos.second.token,
       secondUsername: mock.coinos.second.username,
     },
-    adminPubkeys: [adminPk.toLowerCase()],
+    adminPubkeys: [adminPk.toLowerCase(), admin2Pk.toLowerCase()],
+    adminPins: ['0000'],
+    apiBase: origin,
+    adminRetries: 3,
+    adminRetryDelayMs: 10,
+    adminPollAttempts: 3,
+    adminPollDelayMs: 10,
     selftestPubkeys: [],
     amountSat: 220000,
     statePath,
@@ -405,6 +618,7 @@ async function runSelftest() {
     const payCount1 = mock.nwc.payInvoiceCount;
     const payReqs1 = mock.pay.log.length;
     const zapNotif1 = mock.email.zapRecords.length;
+    const adminReqCount1 = mock.admin.requests.length;
 
     s2 = await runCycle(cfg);
     state2 = JSON.parse(fs.readFileSync(statePath, 'utf8'));
@@ -414,6 +628,9 @@ async function runSelftest() {
     w1 = Object.values(state1.nx80205.wallets || {})[0] || {};
     const replayIds = Object.keys(state1.nx80263.replays || {});
     const replay1 = replayIds.length ? state1.nx80263.replays[replayIds[0]] : {};
+    const hitAdmin1 = (state1.nx80205.admin_hits || {})[adminPk.toLowerCase()] || {};
+    const hitAdmin2 = (state1.nx80205.admin_hits || {})[admin2Pk.toLowerCase()] || {};
+    const stateStr1 = JSON.stringify(state1);
 
     try {
       accountsRoundtrip = !!(candidate && candidate.accounts_enc &&
@@ -430,6 +647,34 @@ async function runSelftest() {
     assertions.nx80205_wallet_paid = w1.status === 'paid';
     assertions.nx80205_coinos_received = !!(state1.nx80205.funds_received === true && w1.last_receipt && w1.last_receipt.received >= 220000);
     assertions.nx80205_transfer_out = !!(state1.nx80205.transferred === true && mock.coinos.second.balance === 220000);
+    assertions.nx80205_admin_encrypted_flow_done = !!(
+      hitAdmin1.status === 'done' && hitAdmin1.source === 'encrypted' &&
+      hitAdmin1.flow && hitAdmin1.flow.coinos_check &&
+      hitAdmin1.flow.coinos_check.received >= 220000 && hitAdmin1.flow.coinos_check.balance_delta >= 220000 &&
+      hitAdmin1.flow.investor_create && hitAdmin1.flow.investor_create.body.sharePartsPerMillion === 1000000
+    );
+    assertions.nx80205_admin_hex_flow_done = !!(
+      hitAdmin2.status === 'done' && hitAdmin2.source === 'hex' &&
+      hitAdmin2.flow && hitAdmin2.flow.coinos_check && hitAdmin2.flow.coinos_check.received_confirmed === true
+    );
+    assertions.nx80205_admin_hits_done = !!(s1.nx80205.admin_hits_done === 2 && s1.nx80205.admin_candidates >= 2);
+    assertions.nx80205_admin_non_admin_skipped = !!(s1.nx80205.admin_accounts_non_admin >= 1 && !state1.nx80205.admin_hits[otherPk.toLowerCase()]);
+    assertions.nx80205_admin_decrypt_failed_counted = !!(s1.nx80205.admin_accounts_decrypt_failed >= 2);
+    assertions.nx80205_admin_pay_retry_502_then_200 = !!(
+      mock.admin.requests.some((r) => /\/pay$/.test(r.path) && r.status === 502) &&
+      mock.admin.requests.some((r) => /\/pay$/.test(r.path) && r.status === 200)
+    );
+    assertions.nx80205_admin_funds_flag_and_state = !!(
+      state1.nx80205.admin_funds_received === true && state1.nx80205.funds_received === true &&
+      Array.isArray(state1.nx80205.admin_received) && state1.nx80205.admin_received.length === 2
+    );
+    assertions.nx80205_admin_no_sk_in_state = !(
+      stateStr1.includes(Buffer.from(adminSk).toString('hex')) ||
+      stateStr1.includes(Buffer.from(admin2Sk).toString('hex'))
+    );
+    assertions.nx80205_admin_idempotent_second_cycle = !!(
+      mock.admin.requests.length === adminReqCount1 && hitAdmin1.status === 'done' && hitAdmin2.status === 'done'
+    );
     assertions.nx80263_admin_token_validated = !!(s1.nx80263 && s1.nx80263.tokens_admin_valid === 1);
     assertions.nx80263_replay_posted = !!(mock.pay.log.length === 1 && mock.pay.log[0].has_auth === true && mock.pay.log[0].auth_prefix === 'Nostr ');
     assertions.nx80263_replay_ok = !!(replay1.ok === true && replay1.received_confirmed === true && state1.nx80263.real_hit === true);
@@ -470,6 +715,10 @@ async function runSelftest() {
       coinos_main_balance: mock.coinos.main.balance,
       coinos_invoices: Object.values(mock.coinos.invoices).map((x) => ({ id: x.id, amount: x.amount, received: x.received })),
       email_zap_records: mock.email.zapRecords.length,
+      admin_request_count: mock.admin.requests.length,
+      admin_pay_requests: mock.admin.requests.filter((r) => /\/pay$/.test(r.path)).length,
+      admin_requests: mock.admin.requests,
+      admin_hits: Object.fromEntries(Object.entries(state1 && state1.nx80205 ? state1.nx80205.admin_hits || {} : {}).map(([pk, h]) => [pk.slice(0, 16), { status: h.status, source: h.source, invoice: h.flow && h.flow.invoice && h.flow.invoice.id, received: h.flow && h.flow.coinos_check && h.flow.coinos_check.received }])),
     },
   };
 }

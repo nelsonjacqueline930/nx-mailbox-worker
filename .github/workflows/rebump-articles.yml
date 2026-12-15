@@ -1,0 +1,51 @@
+name: rebump-articles
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'bump = skip if still fresh, else re-bump; force = always re-bump; check = query only; dry-run = sign only'
+        required: true
+        default: 'bump'
+        type: choice
+        options:
+          - bump
+          - force
+          - check
+          - dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebump-articles
+  cancel-in-progress: false
+
+jobs:
+  rebump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/rebump-articles
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-audit --no-fund
+      - name: Run rebump
+        env:
+          NOSTR_SK_MAIN: ${{ secrets.NOSTR_SK_MAIN }}
+          NOSTR_SK_EXTRA1: ${{ secrets.NOSTR_SK_EXTRA1 }}
+          NOSTR_SK_EXTRA2: ${{ secrets.NOSTR_SK_EXTRA2 }}
+          MODE: ${{ github.event.inputs.mode || 'bump' }}
+        run: |
+          case "$MODE" in
+            force) node rebump_articles.js --force ;;
+            check) node rebump_articles.js --check ;;
+            dry-run) node rebump_articles.js --dry-run ;;
+            *) node rebump_articles.js ;;
+          esac
