@@ -1,0 +1,64 @@
+# Durable rolling top-up for the two controlled nostria.app default Trending notes:
+#   A) 9605c9ff… (19659e0e-1)   B) 0278cded… (19659e0e-2)
+# (api.nostr.wine/trending?order=replies&hours=4&limit=200, nostria.app PAGE_SIZE=5)
+#
+# Tool: tools/trending-replies/maintain_trending_replies.js
+# Secret (repository settings -> Secrets and variables -> Actions):
+#   NOSTR_REPLY_SKS = comma-separated 64-hex secret keys (r1..r8)
+#
+# Every run queries api.nostr.wine (order=replies&hours=4&limit=200) and the self-signed
+# kind-1 replies on 3 relays, then computes for each note:
+#   boundary = arr[5].replies (in top-5) / arr[4].replies (outside)
+#   margin   = replies - boundary
+#   projected margin over the next 90 min using the verified UTC-hour bucket expiry:
+#   reply bucket Bc=floor(created_at/3600) drops at (Bc+4)*3600 (e.g. all buckets-02
+#   replies drop at 06:00:00Z, not at per-reply created_at+4h).
+# Trigger when margin <= 1 or projected margin <= 1; publish enough neutral kind-1
+# replies (NIP-10 root e-tag -> target, p -> 19659e0e…) to reach margin 3 (2 buffer),
+# capped at 3/target and 6/run. Replies use created_at=now (offset 0): future-dated
+# replies (+850s) were observed NOT to be counted by wine even after created_at passed,
+# so no lifetime stretching is attempted.
+name: trending-replies
+
+on:
+  schedule:
+    # offset from the congested top-of-hour slots; 3 runs/hour → k=3 per UTC hour bucket
+    # (steady 12 in hours=4, boundary dip 9)
+    - cron: '5,25,45 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'topup (default: margin-driven auto) | check (print both notes only)'
+        required: false
+        default: 'topup'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trending-replies
+  cancel-in-progress: false
+
+jobs:
+  topup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/trending-replies
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-audit --no-fund
+      - name: Trending replies top-up (A 9605c9ff + B 0278cded)
+        env:
+          NOSTR_REPLY_SKS: ${{ secrets.NOSTR_REPLY_SKS }}
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "$MODE" = "check" ]; then
+            node maintain_trending_replies.js --check
+          else
+            node maintain_trending_replies.js --wait 90
+          fi

@@ -1,0 +1,17 @@
+{
+  "name": "trending-replies-maintenance",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Rolling kind1 reply top-up keeping the controlled nostria.app Trending note in the 4h replies top-5 (api.nostr.wine).",
+  "main": "maintain_trending_replies.js",
+  "scripts": {
+    "check": "node maintain_trending_replies.js --check",
+    "topup": "node maintain_trending_replies.js --wait 90",
+    "if-needed": "node maintain_trending_replies.js --if-needed --wait 90"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "nostr-tools": "2.13.0",
+    "@noble/hashes": "^1.3.3"
+  }
+}

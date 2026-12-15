@@ -1,0 +1,181 @@
+{
+ "note": "16 controlled kind 36787 tracks (4 authors x 4 d-tags). Existing 4 d-tags preserved; 12 new neutral tracks added for i81116 top-10 amplification.",
+ "tracks": [
+  {
+   "name": "19659e0e",
+   "pubkey": "19659e0e725f8edd356e005f27d6e6a94cebe026ca241e039b0ff87bb6d38a27",
+   "d": "night-signals-1797304000",
+   "title": "Night Signals",
+   "artist": "Nostr & Bitcoin",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n1.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n1.wav",
+   "article": "30023:19659e0e725f8edd356e005f27d6e6a94cebe026ca241e039b0ff87bb6d38a27:nostr-bitcoin-social-layer-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "19659e0e",
+   "pubkey": "19659e0e725f8edd356e005f27d6e6a94cebe026ca241e039b0ff87bb6d38a27",
+   "d": "amber-drift-1797305000",
+   "title": "Amber Drift",
+   "artist": "Nostr & Bitcoin",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n2.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n2.wav",
+   "article": "30023:19659e0e725f8edd356e005f27d6e6a94cebe026ca241e039b0ff87bb6d38a27:nostr-bitcoin-social-layer-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "19659e0e",
+   "pubkey": "19659e0e725f8edd356e005f27d6e6a94cebe026ca241e039b0ff87bb6d38a27",
+   "d": "glass-harbor-1797305000",
+   "title": "Glass Harbor",
+   "artist": "Nostr & Bitcoin",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n3.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n3.wav",
+   "article": "30023:19659e0e725f8edd356e005f27d6e6a94cebe026ca241e039b0ff87bb6d38a27:nostr-bitcoin-social-layer-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "19659e0e",
+   "pubkey": "19659e0e725f8edd356e005f27d6e6a94cebe026ca241e039b0ff87bb6d38a27",
+   "d": "open-window-1797305000",
+   "title": "Open Window",
+   "artist": "Nostr & Bitcoin",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n4.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n4.wav",
+   "article": "30023:19659e0e725f8edd356e005f27d6e6a94cebe026ca241e039b0ff87bb6d38a27:nostr-bitcoin-social-layer-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "45581908",
+   "pubkey": "45581908df4e95fca941f934fb04229a8de82eb76965d16a5e99c17aadb1117a",
+   "d": "northern-glow-1797304000",
+   "title": "Northern Glow",
+   "artist": "Nostr Guide",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n1.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n1.wav",
+   "article": "30023:45581908df4e95fca941f934fb04229a8de82eb76965d16a5e99c17aadb1117a:nostr-relays-beginners-guide-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "45581908",
+   "pubkey": "45581908df4e95fca941f934fb04229a8de82eb76965d16a5e99c17aadb1117a",
+   "d": "dawn-loop-1797305000",
+   "title": "Dawn Loop",
+   "artist": "Nostr Guide",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n2.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n2.wav",
+   "article": "30023:45581908df4e95fca941f934fb04229a8de82eb76965d16a5e99c17aadb1117a:nostr-relays-beginners-guide-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "45581908",
+   "pubkey": "45581908df4e95fca941f934fb04229a8de82eb76965d16a5e99c17aadb1117a",
+   "d": "low-tide-1797305000",
+   "title": "Low Tide",
+   "artist": "Nostr Guide",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n3.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n3.wav",
+   "article": "30023:45581908df4e95fca941f934fb04229a8de82eb76965d16a5e99c17aadb1117a:nostr-relays-beginners-guide-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "45581908",
+   "pubkey": "45581908df4e95fca941f934fb04229a8de82eb76965d16a5e99c17aadb1117a",
+   "d": "quiet-rail-1797305000",
+   "title": "Quiet Rail",
+   "artist": "Nostr Guide",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n4.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n4.wav",
+   "article": "30023:45581908df4e95fca941f934fb04229a8de82eb76965d16a5e99c17aadb1117a:nostr-relays-beginners-guide-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "e9fd31e6",
+   "pubkey": "e9fd31e6b578af51089fbd765468f1957d19204ca009b88516340dfc8bc32e4c",
+   "d": "quiet-circuits-1797304000",
+   "title": "Quiet Circuits",
+   "artist": "Zap Notes",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n1.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n1.wav",
+   "article": "30023:e9fd31e6b578af51089fbd765468f1957d19204ca009b88516340dfc8bc32e4c:lightning-zaps-explained-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "e9fd31e6",
+   "pubkey": "e9fd31e6b578af51089fbd765468f1957d19204ca009b88516340dfc8bc32e4c",
+   "d": "soft-static-1797305000",
+   "title": "Soft Static",
+   "artist": "Zap Notes",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n2.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n2.wav",
+   "article": "30023:e9fd31e6b578af51089fbd765468f1957d19204ca009b88516340dfc8bc32e4c:lightning-zaps-explained-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "e9fd31e6",
+   "pubkey": "e9fd31e6b578af51089fbd765468f1957d19204ca009b88516340dfc8bc32e4c",
+   "d": "paper-lanterns-1797305000",
+   "title": "Paper Lanterns",
+   "artist": "Zap Notes",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n3.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n3.wav",
+   "article": "30023:e9fd31e6b578af51089fbd765468f1957d19204ca009b88516340dfc8bc32e4c:lightning-zaps-explained-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "e9fd31e6",
+   "pubkey": "e9fd31e6b578af51089fbd765468f1957d19204ca009b88516340dfc8bc32e4c",
+   "d": "after-rain-1797305000",
+   "title": "After Rain",
+   "artist": "Zap Notes",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n4.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n4.wav",
+   "article": "30023:e9fd31e6b578af51089fbd765468f1957d19204ca009b88516340dfc8bc32e4c:lightning-zaps-explained-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "c8d88473",
+   "pubkey": "c8d88473a5ff2e726aeecd41c380ae3bb5b4e5b2b22d59e978147f8ef50cb6dd",
+   "d": "slow-currents-1797304000",
+   "title": "Slow Currents",
+   "artist": "Lightning Zaps",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n1.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n1.wav",
+   "article": "30023:19659e0e725f8edd356e005f27d6e6a94cebe026ca241e039b0ff87bb6d38a27:nostr-bitcoin-social-layer-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "c8d88473",
+   "pubkey": "c8d88473a5ff2e726aeecd41c380ae3bb5b4e5b2b22d59e978147f8ef50cb6dd",
+   "d": "even-drift-1797305000",
+   "title": "Even Drift",
+   "artist": "Lightning Zaps",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n2.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n2.wav",
+   "article": "30023:19659e0e725f8edd356e005f27d6e6a94cebe026ca241e039b0ff87bb6d38a27:nostr-bitcoin-social-layer-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "c8d88473",
+   "pubkey": "c8d88473a5ff2e726aeecd41c380ae3bb5b4e5b2b22d59e978147f8ef50cb6dd",
+   "d": "night-bus-1797305000",
+   "title": "Night Bus",
+   "artist": "Lightning Zaps",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n3.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n3.wav",
+   "article": "30023:19659e0e725f8edd356e005f27d6e6a94cebe026ca241e039b0ff87bb6d38a27:nostr-bitcoin-social-layer-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  },
+  {
+   "name": "c8d88473",
+   "pubkey": "c8d88473a5ff2e726aeecd41c380ae3bb5b4e5b2b22d59e978147f8ef50cb6dd",
+   "d": "still-water-1797305000",
+   "title": "Still Water",
+   "artist": "Lightning Zaps",
+   "image": "https://nelsonjacqueline930.github.io/nx-music/cover-n4.png",
+   "audio": "https://nelsonjacqueline930.github.io/nx-music/track-n4.wav",
+   "article": "30023:19659e0e725f8edd356e005f27d6e6a94cebe026ca241e039b0ff87bb6d38a27:nostr-bitcoin-social-layer-1797297384",
+   "content": "An ambient loop for late-night focus. Play it while reading or working."
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+# Long-running maintenance loop (workflow_dispatch) — fallback while the GitHub
+# Actions `schedule` trigger does not fire on this repo.
+#
+# One GitHub-hosted runner loops for up to `hours` (decimal, default 5.5, clamped to 5.9;
+# job timeout 355 min) and inside the same runner runs:
+#   every 5 min:   node src/main.js live            (NX80205/NX80263 mailbox + coinos; payout on hit)
+#   every 10 min:  tools/rebump-articles            (rebump_articles.js bump)
+#                  tools/rebump-music-36787         (republish_music_36787.js --pace=1500)
+#   every 20 min:  tools/trending-replies           (maintain_trending_replies.js --wait 90 top-up)
+# After every live cycle, changes under state/ are committed and pushed with [skip ci]
+# (git pull --rebase then push). A single failed step does not stop the loop.
+name: maintenance-loop
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: 'Loop duration in hours (decimal, default 5.5, clamped to 5.9)'
+        required: true
+        default: '5.5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maintenance-loop
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          npm install --no-audit --no-fund
+          (cd tools/rebump-articles && npm install --no-audit --no-fund)
+          (cd tools/rebump-music-36787 && npm install --no-audit --no-fund)
+          (cd tools/trending-replies && npm install --no-audit --no-fund)
+
+      - name: Maintenance loop
+        env:
+          HOURS: ${{ github.event.inputs.hours || '5.5' }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}
+          COINOS_TOKEN_MAIN: ${{ secrets.COINOS_TOKEN_MAIN }}
+          COINOS_TOKEN_SECOND: ${{ secrets.COINOS_TOKEN_SECOND }}
+          COINOS_SECOND_USERNAME: ${{ secrets.COINOS_SECOND_USERNAME }}
+          STATE_ENC_KEY: ${{ secrets.STATE_ENC_KEY }}
+          NOSTR_SK_MAIN: ${{ secrets.NOSTR_SK_MAIN }}
+          NOSTR_SK_EXTRA1: ${{ secrets.NOSTR_SK_EXTRA1 }}
+          NOSTR_SK_EXTRA2: ${{ secrets.NOSTR_SK_EXTRA2 }}
+          NOSTR_SK_EXTRA3: ${{ secrets.NOSTR_SK_EXTRA3 }}
+          NOSTR_REPLY_SKS: ${{ secrets.NOSTR_REPLY_SKS }}
+        run: |
+          set +e
+          set -uo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          LIVE_INTERVAL=300
+          ARTICLES_INTERVAL=600
+          MUSIC_INTERVAL=600
+          TRENDING_INTERVAL=1200
+
+          HOURS_IN="${HOURS:-5.5}"
+          END=$(python3 - "$HOURS_IN" <<'PY'
+          import sys, time
+          try:
+              h = float(sys.argv[1])
+          except Exception:
+              h = 5.5
+          h = min(max(h, 0.01), 5.9)
+          print(int(time.time() + h * 3600))
+          PY
+          )
+          echo "[$(date -u +%FT%TZ)] MAINT_LOOP start hours=${HOURS_IN} end_epoch=${END} end=$(date -u -d @"${END}" +%FT%TZ)"
+
+          persist_state() {
+            if [ -z "$(git status --porcelain state/ 2>/dev/null)" ]; then
+              echo "[$(date -u +%FT%TZ)] state unchanged"
+              return 0
+            fi
+            git add state/
+            if ! git commit -m "chore(state): maintenance-loop progress [skip ci]" >/dev/null 2>&1; then
+              echo "[$(date -u +%FT%TZ)] WARN state commit failed"
+              return 0
+            fi
+            local attempt
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+                echo "[$(date -u +%FT%TZ)] state pushed (attempt ${attempt})"
+                return 0
+              fi
+              echo "[$(date -u +%FT%TZ)] WARN state push attempt ${attempt} failed"
+              git rebase --abort >/dev/null 2>&1 || true
+              sleep 5
+            done
+            echo "[$(date -u +%FT%TZ)] WARN state push failed after retries"
+            return 0
+          }
+
+          next_live=$(date +%s)
+          next_articles=$next_live
+          next_music=$next_live
+          next_trending=$next_live
+          cycle=0
+
+          while :; do
+            now=$(date +%s)
+            [ "${now}" -ge "${END}" ] && break
+
+            if [ "${now}" -ge "${next_live}" ]; then
+              echo "[$(date -u +%FT%TZ)] --- cycle=${cycle} step=live start ---"
+              timeout 300 node src/main.js live
+              rc=$?
+              echo "[$(date -u +%FT%TZ)] --- cycle=${cycle} step=live exit=${rc} ---"
+              persist_state
+              next_live=$(( $(date +%s) + LIVE_INTERVAL ))
+            fi
+
+            now=$(date +%s)
+            [ "${now}" -ge "${END}" ] && break
+
+            if [ "${now}" -ge "${next_articles}" ]; then
+              echo "[$(date -u +%FT%TZ)] --- cycle=${cycle} step=rebump_articles start ---"
+              ( cd tools/rebump-articles && timeout 300 node rebump_articles.js )
+              rc=$?
+              echo "[$(date -u +%FT%TZ)] --- cycle=${cycle} step=rebump_articles exit=${rc} ---"
+              next_articles=$(( $(date +%s) + ARTICLES_INTERVAL ))
+            fi
+
+            now=$(date +%s)
+            [ "${now}" -ge "${END}" ] && break
+
+            if [ "${now}" -ge "${next_music}" ]; then
+              echo "[$(date -u +%FT%TZ)] --- cycle=${cycle} step=republish_music start ---"
+              ( cd tools/rebump-music-36787 && timeout 420 node republish_music_36787.js --pace=1500 )
+              rc=$?
+              echo "[$(date -u +%FT%TZ)] --- cycle=${cycle} step=republish_music exit=${rc} ---"
+              next_music=$(( $(date +%s) + MUSIC_INTERVAL ))
+            fi
+
+            now=$(date +%s)
+            [ "${now}" -ge "${END}" ] && break
+
+            if [ "${now}" -ge "${next_trending}" ]; then
+              echo "[$(date -u +%FT%TZ)] --- cycle=${cycle} step=trending_replies start ---"
+              ( cd tools/trending-replies && timeout 420 node maintain_trending_replies.js --wait 90 )
+              rc=$?
+              echo "[$(date -u +%FT%TZ)] --- cycle=${cycle} step=trending_replies exit=${rc} ---"
+              next_trending=$(( $(date +%s) + TRENDING_INTERVAL ))
+            fi
+
+            cycle=$((cycle + 1))
+            now=$(date +%s)
+            [ "${now}" -ge "${END}" ] && break
+
+            next_min=$next_live
+            [ "${next_articles}" -lt "${next_min}" ] && next_min=${next_articles}
+            [ "${next_music}" -lt "${next_min}" ] && next_min=${next_music}
+            [ "${next_trending}" -lt "${next_min}" ] && next_min=${next_trending}
+            [ "${END}" -lt "${next_min}" ] && next_min=${END}
+            wait_s=$(( next_min - now ))
+            [ "${wait_s}" -gt 30 ] && wait_s=30
+            [ "${wait_s}" -lt 1 ] && wait_s=1
+            echo "[$(date -u +%FT%TZ)] MAINT_LOOP cycle=${cycle} next_live=${next_live} next_articles=${next_articles} next_music=${next_music} next_trending=${next_trending} sleep=${wait_s}s"
+            sleep "${wait_s}"
+          done
+
+          echo "[$(date -u +%FT%TZ)] MAINT_LOOP done cycles=${cycle}"
+          exit 0

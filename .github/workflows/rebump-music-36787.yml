@@ -1,0 +1,37 @@
+# Durable periodic re-bump for the 16 controlled nostria.app kind 36787 music tracks.
+# Tool: tools/rebump-music-36787/republish_music_36787.js (--pace=1500)
+# Repository secrets: NOSTR_SK_MAIN, NOSTR_SK_EXTRA1, NOSTR_SK_EXTRA2, NOSTR_SK_EXTRA3
+#   (hex secret keys of pubkeys 19659e0e… / 45581908… / e9fd31e6… / c8d88473…)
+name: rebump-music-36787
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebump-music-36787
+  cancel-in-progress: false
+
+jobs:
+  rebump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/rebump-music-36787
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-audit --no-fund
+      - run: node republish_music_36787.js --pace=1500
+        env:
+          NOSTR_SK_MAIN: ${{ secrets.NOSTR_SK_MAIN }}
+          NOSTR_SK_EXTRA1: ${{ secrets.NOSTR_SK_EXTRA1 }}
+          NOSTR_SK_EXTRA2: ${{ secrets.NOSTR_SK_EXTRA2 }}
+          NOSTR_SK_EXTRA3: ${{ secrets.NOSTR_SK_EXTRA3 }}
