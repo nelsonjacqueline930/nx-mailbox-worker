@@ -24,6 +24,23 @@ fire every 10 minutes and `workflow_dispatch` allows manual runs.
   (the target relays reject `created_at` > ~900s ahead) so they stay at the top of the
   `/articles -> Public` `limit:20` feed. Details: `tools/rebump-articles/README.md`.
 
+`.github/workflows/maintenance-loop.yml`
+
+- `workflow_dispatch` input `hours` (default `5.5`, clamped to `5.9`; job timeout 355 min)
+  and internal `round` (default `0`)
+- one runner loops for `hours`: every 5 min `node src/main.js live`, every 10 min
+  `tools/rebump-articles` + `tools/rebump-music-36787`, every 20 min
+  `tools/trending-replies`; after every live cycle `state/` is committed and pushed
+  (`git pull --rebase` then push, `[skip ci]`)
+- self-continuation: the final step (`if: always() && !cancelled()`) uses the workflow
+  `GITHUB_TOKEN` (job permission `actions: write`) to `workflow_dispatch` the next round
+  (`ref=main`, `hours=5.5`, `round+1`) after checking via the API that no other
+  maintenance-loop run is `in_progress`/`queued` (its own `run_id` excluded). The
+  `round` input caps the chain at `MAX_ROUNDS=240` (~55 days); a manual
+  `workflow_dispatch` without inputs restarts it at `round=0`. The workflow concurrency
+  group `maintenance-loop` (cancel-in-progress: false) serializes a self-dispatched run
+  behind the current one, so the next round starts as soon as the current job ends.
+
 ## What one live cycle does
 
 1. **NX80205** (`keyword=NX80205`): log in to email.justodo.shop (`POST /login`,
