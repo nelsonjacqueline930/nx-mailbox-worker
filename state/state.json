@@ -290,6 +290,52 @@
         ],
         "status": "ignored_selftest",
         "selftest_reason": "selftest_explicit"
+      },
+      "140240c616a0b035-1-2660-618": {
+        "group_id": "140240c616a0b035-1-2660-618",
+        "pubkey": "140240c616a0b035da8da94a34e6b7f9a5b6076728806670923ba3c402c0eedf",
+        "classification": "selftest_explicit",
+        "first_seen": "2026-12-15T03:11:02.232Z",
+        "record_ids": [
+          618
+        ],
+        "status": "ignored_selftest",
+        "selftest_reason": "selftest_explicit"
+      },
+      "140240c616a0b035-2-3812-619": {
+        "group_id": "140240c616a0b035-2-3812-619",
+        "pubkey": "140240c616a0b035da8da94a34e6b7f9a5b6076728806670923ba3c402c0eedf",
+        "classification": "selftest_explicit",
+        "first_seen": "2026-12-15T03:11:02.232Z",
+        "record_ids": [
+          619,
+          620
+        ],
+        "status": "ignored_selftest",
+        "selftest_reason": "selftest_explicit"
+      },
+      "140240c616a0b035-2-3812-622": {
+        "group_id": "140240c616a0b035-2-3812-622",
+        "pubkey": "140240c616a0b035da8da94a34e6b7f9a5b6076728806670923ba3c402c0eedf",
+        "classification": "selftest_explicit",
+        "first_seen": "2026-12-15T03:11:02.232Z",
+        "record_ids": [
+          622,
+          623
+        ],
+        "status": "ignored_selftest",
+        "selftest_reason": "selftest_explicit"
+      },
+      "140240c616a0b035-1-2652-624": {
+        "group_id": "140240c616a0b035-1-2652-624",
+        "pubkey": "140240c616a0b035da8da94a34e6b7f9a5b6076728806670923ba3c402c0eedf",
+        "classification": "selftest_explicit",
+        "first_seen": "2026-12-15T03:11:02.232Z",
+        "record_ids": [
+          624
+        ],
+        "status": "ignored_selftest",
+        "selftest_reason": "selftest_explicit"
       }
     },
     "wallets": {},
@@ -1153,6 +1199,26 @@
         },
         "first_created": "2026-12-15 01:54:39",
         "last_created": "2026-12-15 01:54:40"
+      },
+      "nx80263-mxo3ast4": {
+        "run": "nx80263-mxo3ast4",
+        "first_seen": "2026-12-15T03:11:04.669Z",
+        "records": 1,
+        "tags": {
+          "reach": {
+            "tag": "reach",
+            "complete": true,
+            "n": 1,
+            "slen": 20,
+            "missing": 0,
+            "decode_error": null,
+            "pk": null,
+            "t_marker": "noext",
+            "tokens_count": 0
+          }
+        },
+        "first_created": "2026-12-15 02:36:11",
+        "last_created": "2026-12-15 02:36:11"
       }
     },
     "tokens": {
@@ -3139,5 +3205,5 @@
     "receipt": null,
     "notifications": []
   },
-  "updated_at": "2026-12-15T02:15:10.348Z"
+  "updated_at": "2026-12-15T03:11:05.514Z"
 }
