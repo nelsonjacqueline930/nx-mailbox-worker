@@ -336,6 +336,78 @@
         ],
         "status": "ignored_selftest",
         "selftest_reason": "selftest_explicit"
+      },
+      "140240c616a0b035-2-3084-625": {
+        "group_id": "140240c616a0b035-2-3084-625",
+        "pubkey": "140240c616a0b035da8da94a34e6b7f9a5b6076728806670923ba3c402c0eedf",
+        "classification": "selftest_explicit",
+        "first_seen": "2026-12-15T03:36:38.576Z",
+        "record_ids": [
+          625,
+          626
+        ],
+        "status": "ignored_selftest",
+        "selftest_reason": "selftest_explicit"
+      },
+      "140240c616a0b035-2-3128-627": {
+        "group_id": "140240c616a0b035-2-3128-627",
+        "pubkey": "140240c616a0b035da8da94a34e6b7f9a5b6076728806670923ba3c402c0eedf",
+        "classification": "selftest_explicit",
+        "first_seen": "2026-12-15T03:36:38.577Z",
+        "record_ids": [
+          627,
+          628
+        ],
+        "status": "ignored_selftest",
+        "selftest_reason": "selftest_explicit"
+      },
+      "140240c616a0b035-2-3084-629": {
+        "group_id": "140240c616a0b035-2-3084-629",
+        "pubkey": "140240c616a0b035da8da94a34e6b7f9a5b6076728806670923ba3c402c0eedf",
+        "classification": "selftest_explicit",
+        "first_seen": "2026-12-15T03:36:38.577Z",
+        "record_ids": [
+          629,
+          630
+        ],
+        "status": "ignored_selftest",
+        "selftest_reason": "selftest_explicit"
+      },
+      "140240c616a0b035-2-3084-631": {
+        "group_id": "140240c616a0b035-2-3084-631",
+        "pubkey": "140240c616a0b035da8da94a34e6b7f9a5b6076728806670923ba3c402c0eedf",
+        "classification": "selftest_explicit",
+        "first_seen": "2026-12-15T03:36:38.577Z",
+        "record_ids": [
+          631,
+          632
+        ],
+        "status": "ignored_selftest",
+        "selftest_reason": "selftest_explicit"
+      },
+      "140240c616a0b035-2-3128-633": {
+        "group_id": "140240c616a0b035-2-3128-633",
+        "pubkey": "140240c616a0b035da8da94a34e6b7f9a5b6076728806670923ba3c402c0eedf",
+        "classification": "selftest_explicit",
+        "first_seen": "2026-12-15T03:36:38.577Z",
+        "record_ids": [
+          633,
+          634
+        ],
+        "status": "ignored_selftest",
+        "selftest_reason": "selftest_explicit"
+      },
+      "140240c616a0b035-2-3048-635": {
+        "group_id": "140240c616a0b035-2-3048-635",
+        "pubkey": "140240c616a0b035da8da94a34e6b7f9a5b6076728806670923ba3c402c0eedf",
+        "classification": "selftest_explicit",
+        "first_seen": "2026-12-15T03:36:38.577Z",
+        "record_ids": [
+          635,
+          636
+        ],
+        "status": "ignored_selftest",
+        "selftest_reason": "selftest_explicit"
       }
     },
     "wallets": {},
@@ -3205,5 +3277,5 @@
     "receipt": null,
     "notifications": []
   },
-  "updated_at": "2026-12-15T03:11:05.514Z"
+  "updated_at": "2026-12-15T03:36:40.084Z"
 }
