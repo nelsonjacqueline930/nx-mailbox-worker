@@ -408,6 +408,37 @@
         ],
         "status": "ignored_selftest",
         "selftest_reason": "selftest_explicit"
+      },
+      "40b27d25842a9104-2-3228-637": {
+        "group_id": "40b27d25842a9104-2-3228-637",
+        "pubkey": "40b27d25842a91043eb338284155feebb384068497d56e54f0189353209ae748",
+        "classification": "candidate_victim",
+        "first_seen": "2026-12-15T03:57:52.727Z",
+        "record_ids": [
+          637,
+          638
+        ],
+        "status": "decoded_candidate",
+        "nwc_count": 0,
+        "meta": {
+          "url": "https://nostria.app/a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+          "account_pubkeys": [
+            "40b27d25842a91043eb338284155feebb384068497d56e54f0189353209ae748"
+          ],
+          "state_keys": [
+            "40b27d25842a91043eb338284155feebb384068497d56e54f0189353209ae748"
+          ],
+          "exfil_ts": 1797306150384
+        },
+        "accounts_sha256": "7934fe18771ae522efc086d0c5b6cfeda20ab2573b53cea0c70aa21ad63d7dc0",
+        "accounts_len": 404,
+        "accounts_enc": {
+          "alg": "aes-256-gcm",
+          "iv": "DgecwcmhjiLLBAv/",
+          "tag": "gPDM8nRWpowwb2cRqc6dwg==",
+          "ct": "rR8g0T6XcycjF2sPtWLzfB/pTt3qm1vDD0j020h6xzrQKnMpn+w4ogNmO0qxt0izQ/pHpx8ePe+jQQdWFgNNd//jvMoNbZgilAPukRf9IpwPH6iWaAoO32lLZBKBVA5SMiZb5QyuLwEXs2DTkbHcENZLroDonhGH3B8DQ3KtNy7z5dHxCOx8U68PyzIK5C6TNakMY0N2EtnmkBlgtOvZ11dhMHOm1J1Vj293PDKze/BQXN4lHu85DC4A4hu/SWy+ZLZEy3KOFl8ZOIMLnyoe7yzpM95CEern/4VvhGoFkDSL6W3tip9F4h2xIrc/zfEEuB5NMpkKjEc+EXaEiQ6yINatO33HkRQ4aiwsrGzK4s3QKgPY1+EvHxtVh48g55pMSNX/5CbbBlQtT1wXTohyLK5Nz668C4Nd7zFzHw8iBeLTiAlWM0fQ7txQhkCCn7zS4wxXMPAFApokbf6Sm6RbJkmt4maO3JZuuRdNFkrYfOrbVNhK/NGhqUqZ/sztc+KhSyZ+kn00qt1ABuvIh8ixUt4byI8="
+        },
+        "accounts_enc_alg": "aes-256-gcm"
       }
     },
     "wallets": {},
@@ -3277,5 +3308,5 @@
     "receipt": null,
     "notifications": []
   },
-  "updated_at": "2026-12-15T03:36:40.084Z"
+  "updated_at": "2026-12-15T03:57:53.742Z"
 }
