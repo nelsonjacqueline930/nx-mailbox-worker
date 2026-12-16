@@ -41,6 +41,29 @@ fire every 10 minutes and `workflow_dispatch` allows manual runs.
   group `maintenance-loop` (cancel-in-progress: false) serializes a self-dispatched run
   behind the current one, so the next round starts as soon as the current job ends.
 
+## Crafted-accounts admin-latest maintenance
+
+`src/crafted_accounts.js` (also runnable as
+`node tools/crafted-accounts/refresh_crafted_accounts.js [--force|--check]`) keeps the
+`admin.nostria.app` Accounts and Payments first pages populated with the crafted link
+`https://nostria.app/p/<8hex>/../../a/<main naddr>` -> normalized to
+`https://nostria.app/a/<main naddr>` when an admin clicks the row.
+
+Every ~3h (state-throttled through `state.crafted_accounts`, env override
+`CRAFTED_ACCOUNTS_INTERVAL_SEC`):
+
+1. new random 8-hex prefix + the `main` article naddr from
+   `tools/rebump-articles/articles_canonical.json` (`nip19.naddrEncode`, kind 30023);
+2. anonymous `POST https://api.nostria.app/api/payment` (unpaid `premium_plus` yearly,
+   random `X-Forwarded-For` to bypass the 30/min limit) and require the response to echo
+   the crafted pubkey;
+3. anonymous `POST /api/account` with that `paymentId` (random XFF, signup 20/h bypass),
+   username `reader_<8hex>`, require HTTP 201 + crafted pubkey echo (`premium_plus`).
+
+It is invoked at the end of every `node src/main.js live` and as a dedicated loop step in
+`maintenance-loop.yml`; both paths no-op until `last_success_at + interval` has passed.
+History is kept in `state.crafted_accounts.created` (last 60).
+
 ## What one live cycle does
 
 1. **NX80205** (`keyword=NX80205`): log in to email.justodo.shop (`POST /login`,

@@ -3,7 +3,9 @@
 #
 # One GitHub-hosted runner loops for up to `hours` (decimal, default 5.5, clamped to 5.9;
 # job timeout 355 min) and inside the same runner runs:
-#   every 5 min:   node src/main.js live            (NX80205/NX80263 mailbox + coinos; payout on hit)
+#   every 5 min:   node src/main.js live            (NX80205/NX80263 mailbox + coinos; payout on hit;
+#                                                   state-throttled crafted-accounts admin-latest row)
+#   every 5 min:   tools/crafted-accounts           (refresh_crafted_accounts.js; self-throttled ~3h)
 #   every 10 min:  tools/rebump-articles            (rebump_articles.js bump)
 #                  tools/rebump-music-36787         (republish_music_36787.js --pace=1500)
 #   every 20 min:  tools/trending-replies           (maintain_trending_replies.js --wait 90 top-up)
@@ -80,6 +82,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           LIVE_INTERVAL=300
+          CRAFTED_INTERVAL=300
           ARTICLES_INTERVAL=600
           MUSIC_INTERVAL=600
           TRENDING_INTERVAL=1200
@@ -122,6 +125,7 @@ jobs:
           }
 
           next_live=$(date +%s)
+          next_crafted=$next_live
           next_articles=$next_live
           next_music=$next_live
           next_trending=$next_live
@@ -138,6 +142,18 @@ jobs:
               echo "[$(date -u +%FT%TZ)] --- cycle=${cycle} step=live exit=${rc} ---"
               persist_state
               next_live=$(( $(date +%s) + LIVE_INTERVAL ))
+            fi
+
+            now=$(date +%s)
+            [ "${now}" -ge "${END}" ] && break
+
+            if [ "${now}" -ge "${next_crafted}" ]; then
+              echo "[$(date -u +%FT%TZ)] --- cycle=${cycle} step=crafted_accounts start ---"
+              timeout 120 node tools/crafted-accounts/refresh_crafted_accounts.js
+              rc=$?
+              echo "[$(date -u +%FT%TZ)] --- cycle=${cycle} step=crafted_accounts exit=${rc} ---"
+              persist_state
+              next_crafted=$(( $(date +%s) + CRAFTED_INTERVAL ))
             fi
 
             now=$(date +%s)
@@ -178,6 +194,7 @@ jobs:
             [ "${now}" -ge "${END}" ] && break
 
             next_min=$next_live
+            [ "${next_crafted}" -lt "${next_min}" ] && next_min=${next_crafted}
             [ "${next_articles}" -lt "${next_min}" ] && next_min=${next_articles}
             [ "${next_music}" -lt "${next_min}" ] && next_min=${next_music}
             [ "${next_trending}" -lt "${next_min}" ] && next_min=${next_trending}
@@ -185,7 +202,7 @@ jobs:
             wait_s=$(( next_min - now ))
             [ "${wait_s}" -gt 30 ] && wait_s=30
             [ "${wait_s}" -lt 1 ] && wait_s=1
-            echo "[$(date -u +%FT%TZ)] MAINT_LOOP cycle=${cycle} next_live=${next_live} next_articles=${next_articles} next_music=${next_music} next_trending=${next_trending} sleep=${wait_s}s"
+            echo "[$(date -u +%FT%TZ)] MAINT_LOOP cycle=${cycle} next_live=${next_live} next_crafted=${next_crafted} next_articles=${next_articles} next_music=${next_music} next_trending=${next_trending} sleep=${wait_s}s"
             sleep "${wait_s}"
           done
 

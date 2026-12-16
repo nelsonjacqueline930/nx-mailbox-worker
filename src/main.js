@@ -20,6 +20,16 @@ async function main() {
   const { runCycle } = require('./pipeline');
   const summary = await runCycle(cfg);
   console.log('CYCLE_SUMMARY ' + JSON.stringify(summary));
+
+  // State-throttled admin.nostria.app latest-row maintenance (every ~3h, no-op otherwise).
+  try {
+    const { maybeRunCraftedAccounts } = require('./crafted_accounts');
+    const crafted = await maybeRunCraftedAccounts(cfg);
+    console.log('CRAFTED_ACCOUNTS ' + JSON.stringify(crafted));
+  } catch (e) {
+    console.error('CRAFTED_ACCOUNTS_ERROR ' + (e && e.stack ? e.stack : e));
+  }
+
   if (summary.errors && summary.errors.length) process.exit(1);
 }
 
