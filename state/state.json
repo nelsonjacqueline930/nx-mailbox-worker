@@ -12402,13 +12402,57 @@
         },
         "ts": "2026-12-16T18:15:12.106Z",
         "ts_ms": 1797444912106
+      },
+      {
+        "kind": "pair",
+        "prefix": "ad4c69bf",
+        "naddr": "naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "pubkey": "ad4c69bf/../../a/naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "198.51.100.111",
+            "status": 200,
+            "payment_id": "payment-a4af1cd1-0ce7-48b7-964e-3c301b361732",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "198.51.100.83",
+            "status": 201,
+            "echo": true,
+            "username": "reader_c012c82a",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-a4af1cd1-0ce7-48b7-964e-3c301b361732",
+          "created": 1797455384438,
+          "lnAmountSat": 986887,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_c012c82a",
+          "signupDate": 1797455384701,
+          "tier": "premium_plus",
+          "expires": 1828991384701
+        },
+        "ts": "2026-12-16T21:09:44.799Z",
+        "ts_ms": 1797455384799
       }
     ],
-    "last_attempt_at": 1797444912109,
-    "last_attempt_iso": "2026-12-16T18:15:12.109Z",
+    "last_attempt_at": 1797455384801,
+    "last_attempt_iso": "2026-12-16T21:09:44.801Z",
     "interval_sec": 10800,
-    "last_success_at": 1797444912109,
-    "last_success_iso": "2026-12-16T18:15:12.109Z",
+    "last_success_at": 1797455384801,
+    "last_success_iso": "2026-12-16T21:09:44.801Z",
     "last_error": null,
     "window_sec": 43200,
     "account_target": 130,
