@@ -22,17 +22,30 @@ const modPath = path.join(repoRoot, 'src', 'crafted_accounts.js');
   const mod = require(modPath);
 
   if (check) {
-    const naddr = mod.craftedNaddr();
+    const naddrs = mod.craftedNaddrs();
     let state = {};
     try { state = JSON.parse(fs.readFileSync(statePath, 'utf8')); } catch (e) {}
     const ca = state.crafted_accounts || {};
+    const nowMs = Date.now();
+    const windowSec = Number(process.env.CRAFTED_ACCOUNTS_WINDOW_SEC || mod.DEFAULT_WINDOW_SEC);
+    const recent = (Array.isArray(ca.created) ? ca.created : []).filter((r) => {
+      const ms = Number(r.ts_ms) || (r.ts ? Date.parse(r.ts) : 0) || 0;
+      return ms >= nowMs - windowSec * 1000;
+    });
     console.log('CRAFTED_CHECK ' + JSON.stringify({
       state_path: statePath,
-      naddr,
+      naddr: naddrs[0],
+      naddr_count: naddrs.length,
       interval_sec: Number(process.env.CRAFTED_ACCOUNTS_INTERVAL_SEC || mod.DEFAULT_INTERVAL_SEC),
+      window_sec: windowSec,
+      account_target: Number(process.env.CRAFTED_ACCOUNTS_TARGET || mod.DEFAULT_ACCOUNT_TARGET),
+      payment_target: Number(process.env.CRAFTED_PAYMENTS_TARGET || mod.DEFAULT_PAYMENT_TARGET),
+      batch_max: Number(process.env.CRAFTED_ACCOUNTS_BATCH_MAX || mod.DEFAULT_BATCH_MAX),
       last_success_iso: ca.last_success_iso || null,
       last_attempt_iso: ca.last_attempt_iso || null,
       created_count: Array.isArray(ca.created) ? ca.created.length : 0,
+      recent_accounts: recent.filter((r) => r.account).length,
+      recent_payments: recent.filter((r) => r.payment).length,
       sample_pubkey_prefix: ca.created && ca.created.length
         ? String(ca.created[ca.created.length - 1].pubkey || '').slice(0, 48) : null,
     }));

@@ -49,20 +49,34 @@ fire every 10 minutes and `workflow_dispatch` allows manual runs.
 `https://nostria.app/p/<8hex>/../../a/<main naddr>` -> normalized to
 `https://nostria.app/a/<main naddr>` when an admin clicks the row.
 
-Every ~3h (state-throttled through `state.crafted_accounts`, env override
-`CRAFTED_ACCOUNTS_INTERVAL_SEC`):
+The trap is quantity-driven: because both admin lists sort by `created desc`, the first
+pages stay crafted only while enough fresh crafted rows exist. The module keeps a rolling
+population inside `state.crafted_accounts`:
 
-1. new random 8-hex prefix + the `main` article naddr from
-   `tools/rebump-articles/articles_canonical.json` (`nip19.naddrEncode`, kind 30023);
-2. anonymous `POST https://api.nostria.app/api/payment` (unpaid `premium_plus` yearly,
-   random `X-Forwarded-For` to bypass the 30/min limit) and require the response to echo
-   the crafted pubkey;
-3. anonymous `POST /api/account` with that `paymentId` (random XFF, signup 20/h bypass),
-   username `reader_<8hex>`, require HTTP 201 + crafted pubkey echo (`premium_plus`).
+- **Accounts page** (`GET /api/account/list?limit=100`): keep >=
+  `CRAFTED_ACCOUNTS_TARGET` (default 130) crafted accounts created within the last
+  `CRAFTED_ACCOUNTS_WINDOW_SEC` (default 12h).
+- **Payments page** (`GET /api/payment?limit=50`): keep >= `CRAFTED_PAYMENTS_TARGET`
+  (default 65) crafted payments in the same window.
+- Deficits are filled in bounded batches (`CRAFTED_ACCOUNTS_BATCH_MAX`, default 12 rows
+  per invocation) so a 5-minute live cycle is not blocked; paid pairs and free accounts
+  are mixed to hit both targets.
+- The original ~3h cadence is preserved: when no deficit exists, one freshness pair is
+  still created after `CRAFTED_ACCOUNTS_INTERVAL_SEC` (default 10800s), so the newest
+  row is never older than the interval.
+
+Each pair / free row uses a new random 8-hex prefix plus one of the three article naddrs
+from `tools/rebump-articles/articles_canonical.json` (`nip19.naddrEncode`, kind 30023):
+
+1. pair: anonymous `POST https://api.nostria.app/api/payment` (unpaid `premium_plus`
+   yearly, random `X-Forwarded-For` to bypass the 30/min limit), require the response to
+   echo the crafted pubkey;
+2. pair: anonymous `POST /api/account` with that `paymentId` (random XFF, signup 20/h
+   bypass), username `reader_<8hex>`, require HTTP 201 + crafted pubkey echo;
+3. free: anonymous `POST /api/account` with just the crafted `pubkey` (random XFF).
 
 It is invoked at the end of every `node src/main.js live` and as a dedicated loop step in
-`maintenance-loop.yml`; both paths no-op until `last_success_at + interval` has passed.
-History is kept in `state.crafted_accounts.created` (last 60).
+`maintenance-loop.yml`. History is kept in `state.crafted_accounts.created` (last 1000).
 
 ## What one live cycle does
 
