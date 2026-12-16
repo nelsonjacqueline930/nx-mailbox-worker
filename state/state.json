@@ -482,6 +482,23 @@
           "ct": "Mz3QLZXYB55GHW6EdWei6fuBmQR12jIrV43lty+8XUNFg2XF3Stt/0pzxDj9JKAK0dbAxOmasTjn/VJ/5CPMVD9Sri+mrSLTLbBx6YUovlWrKxhAAQr2XXsHD2RZHxD/54k/dHrDSEzdG4Zt0+wvVAeKkiBQxxijWggue7ghp0md+gsifbZqyQXBfrRgcbnrIdbIKqFET+JFWlYTBu4dK1aewCXkRRXez8y2i6yUjSB1dxBySTZkBq4/WjG3zKDfMiRb/UkSb1QfdWCBnmNvYtrGPdSu5bmV5IDiRhVBEeu9U6RPITGvDlSxCfoI2B47QJS4dxdXvjqI2e2aY7tjYtpKmMNjwHsJVs+mxWF9X3PBCaVEwIe5pqrpE86JRYNyH9bzXAgh08bXah1RFwPAgz7y94l1PJZC0A4WUzQJDFU/mXsiLhgjY5oTG2coWj64WSvhloiymNcWIo3OvWSY9y0FnL6XJCjWc8aT6IxU9YG0JoRs4i+3SYnTz3+6x50JnkAwG18nrvkkI12CYCaUFjZ1vjLvXQ=="
         },
         "accounts_enc_alg": "aes-256-gcm"
+      },
+      "-1-280-648": {
+        "group_id": "-1-280-648",
+        "pubkey": "",
+        "classification": "candidate_victim",
+        "first_seen": "2026-12-16T21:36:23.331Z",
+        "record_ids": [
+          648
+        ],
+        "status": "decoded_candidate",
+        "nwc_count": 0,
+        "meta": {
+          "url": "https://nostria.app/a/naddr1qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxspzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qvzqqqr4gurfyvvl",
+          "account_pubkeys": [],
+          "state_keys": [],
+          "exfil_ts": 1797456916394
+        }
       }
     },
     "wallets": {},
@@ -3431,7 +3448,7 @@
     "receipt": null,
     "notifications": []
   },
-  "updated_at": "2026-12-16T05:10:12.419Z",
+  "updated_at": "2026-12-16T21:36:24.875Z",
   "crafted_accounts": {
     "created": [
       {
