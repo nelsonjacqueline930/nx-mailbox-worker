@@ -3476,13 +3476,545 @@
         },
         "ts": "2026-12-16T02:52:54.356Z",
         "ts_ms": 1797389574356
+      },
+      {
+        "kind": "pair",
+        "prefix": "f15a04f1",
+        "naddr": "naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "pubkey": "f15a04f1/../../a/naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "203.0.113.134",
+            "status": 200,
+            "payment_id": "payment-60264fc2-a737-44f1-87e5-40f94bac9687",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "203.0.113.1",
+            "status": 201,
+            "echo": true,
+            "username": "reader_318fc613",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-60264fc2-a737-44f1-87e5-40f94bac9687",
+          "created": 1797398117499,
+          "lnAmountSat": 958211,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_318fc613",
+          "signupDate": 1797398117683,
+          "tier": "premium_plus",
+          "expires": 1828934117683
+        },
+        "ts": "2026-12-16T05:15:18.053Z",
+        "ts_ms": 1797398118053
+      },
+      {
+        "kind": "pair",
+        "prefix": "8d5d1df4",
+        "naddr": "naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "pubkey": "8d5d1df4/../../a/naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "203.0.113.188",
+            "status": 200,
+            "payment_id": "payment-5caf3299-d118-4b68-bc90-ac672c609522",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "198.51.100.71",
+            "status": 201,
+            "echo": true,
+            "username": "reader_61cba0ec",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-5caf3299-d118-4b68-bc90-ac672c609522",
+          "created": 1797398118633,
+          "lnAmountSat": 958211,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_61cba0ec",
+          "signupDate": 1797398118845,
+          "tier": "premium_plus",
+          "expires": 1828934118845
+        },
+        "ts": "2026-12-16T05:15:18.916Z",
+        "ts_ms": 1797398118916
+      },
+      {
+        "kind": "pair",
+        "prefix": "7575233d",
+        "naddr": "naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "pubkey": "7575233d/../../a/naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "192.0.2.107",
+            "status": 200,
+            "payment_id": "payment-53ac24c6-bf92-4408-b105-d8c5172e53d9",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "198.51.100.160",
+            "status": 201,
+            "echo": true,
+            "username": "reader_a960388c",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-53ac24c6-bf92-4408-b105-d8c5172e53d9",
+          "created": 1797398119091,
+          "lnAmountSat": 958211,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_a960388c",
+          "signupDate": 1797398119248,
+          "tier": "premium_plus",
+          "expires": 1828934119248
+        },
+        "ts": "2026-12-16T05:15:19.313Z",
+        "ts_ms": 1797398119313
+      },
+      {
+        "kind": "pair",
+        "prefix": "ff2f9890",
+        "naddr": "naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "pubkey": "ff2f9890/../../a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "203.0.113.50",
+            "status": 200,
+            "payment_id": "payment-de0f6398-c6d6-411d-96f5-92a05c0ec583",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "198.51.100.170",
+            "status": 201,
+            "echo": true,
+            "username": "reader_54836cdb",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-de0f6398-c6d6-411d-96f5-92a05c0ec583",
+          "created": 1797398119470,
+          "lnAmountSat": 958211,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_54836cdb",
+          "signupDate": 1797398119631,
+          "tier": "premium_plus",
+          "expires": 1828934119631
+        },
+        "ts": "2026-12-16T05:15:19.701Z",
+        "ts_ms": 1797398119701
+      },
+      {
+        "kind": "pair",
+        "prefix": "baa601f7",
+        "naddr": "naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "pubkey": "baa601f7/../../a/naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "192.0.2.73",
+            "status": 200,
+            "payment_id": "payment-a7b8a470-f091-4be1-a61d-ca033dec7295",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "203.0.113.111",
+            "status": 201,
+            "echo": true,
+            "username": "reader_79723948",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-a7b8a470-f091-4be1-a61d-ca033dec7295",
+          "created": 1797398119888,
+          "lnAmountSat": 958211,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_79723948",
+          "signupDate": 1797398120048,
+          "tier": "premium_plus",
+          "expires": 1828934120048
+        },
+        "ts": "2026-12-16T05:15:20.116Z",
+        "ts_ms": 1797398120116
+      },
+      {
+        "kind": "pair",
+        "prefix": "2d89995b",
+        "naddr": "naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "pubkey": "2d89995b/../../a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "203.0.113.101",
+            "status": 200,
+            "payment_id": "payment-2d6774ac-b002-4b79-85d7-b10e228c9149",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "192.0.2.96",
+            "status": 201,
+            "echo": true,
+            "username": "reader_edcd2aad",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-2d6774ac-b002-4b79-85d7-b10e228c9149",
+          "created": 1797398120301,
+          "lnAmountSat": 958211,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_edcd2aad",
+          "signupDate": 1797398120480,
+          "tier": "premium_plus",
+          "expires": 1828934120480
+        },
+        "ts": "2026-12-16T05:15:20.549Z",
+        "ts_ms": 1797398120549
+      },
+      {
+        "kind": "pair",
+        "prefix": "602ee008",
+        "naddr": "naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6",
+        "pubkey": "602ee008/../../a/naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "203.0.113.151",
+            "status": 200,
+            "payment_id": "payment-257b88ef-e895-4522-8390-ab48893aef3b",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "203.0.113.78",
+            "status": 201,
+            "echo": true,
+            "username": "reader_72ca650a",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-257b88ef-e895-4522-8390-ab48893aef3b",
+          "created": 1797398120703,
+          "lnAmountSat": 958211,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_72ca650a",
+          "signupDate": 1797398120861,
+          "tier": "premium_plus",
+          "expires": 1828934120861
+        },
+        "ts": "2026-12-16T05:15:20.928Z",
+        "ts_ms": 1797398120928
+      },
+      {
+        "kind": "pair",
+        "prefix": "e6678d6c",
+        "naddr": "naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6",
+        "pubkey": "e6678d6c/../../a/naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "203.0.113.51",
+            "status": 200,
+            "payment_id": "payment-360bf8e8-a006-4db0-b4a3-ae584de4e2b3",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "192.0.2.50",
+            "status": 201,
+            "echo": true,
+            "username": "reader_272ae2c9",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-360bf8e8-a006-4db0-b4a3-ae584de4e2b3",
+          "created": 1797398121098,
+          "lnAmountSat": 958211,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_272ae2c9",
+          "signupDate": 1797398121251,
+          "tier": "premium_plus",
+          "expires": 1828934121251
+        },
+        "ts": "2026-12-16T05:15:21.320Z",
+        "ts_ms": 1797398121320
+      },
+      {
+        "kind": "pair",
+        "prefix": "048ed7cb",
+        "naddr": "naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6",
+        "pubkey": "048ed7cb/../../a/naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "192.0.2.232",
+            "status": 200,
+            "payment_id": "payment-786228b0-2537-41b2-bf73-8cf6bb5dc408",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "203.0.113.48",
+            "status": 201,
+            "echo": true,
+            "username": "reader_6ad7eb87",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-786228b0-2537-41b2-bf73-8cf6bb5dc408",
+          "created": 1797398121483,
+          "lnAmountSat": 958211,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_6ad7eb87",
+          "signupDate": 1797398121638,
+          "tier": "premium_plus",
+          "expires": 1828934121638
+        },
+        "ts": "2026-12-16T05:15:21.710Z",
+        "ts_ms": 1797398121710
+      },
+      {
+        "kind": "pair",
+        "prefix": "bcd51f51",
+        "naddr": "naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "pubkey": "bcd51f51/../../a/naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "203.0.113.102",
+            "status": 200,
+            "payment_id": "payment-333641fd-31a0-4805-9034-f264679a3076",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "192.0.2.10",
+            "status": 201,
+            "echo": true,
+            "username": "reader_c0ebaedb",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-333641fd-31a0-4805-9034-f264679a3076",
+          "created": 1797398121879,
+          "lnAmountSat": 958211,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_c0ebaedb",
+          "signupDate": 1797398122033,
+          "tier": "premium_plus",
+          "expires": 1828934122033
+        },
+        "ts": "2026-12-16T05:15:22.109Z",
+        "ts_ms": 1797398122109
+      },
+      {
+        "kind": "pair",
+        "prefix": "dc2fd790",
+        "naddr": "naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "pubkey": "dc2fd790/../../a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "192.0.2.67",
+            "status": 200,
+            "payment_id": "payment-e20c03f8-8ee8-4924-8630-b2d3818d640f",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "192.0.2.31",
+            "status": 201,
+            "echo": true,
+            "username": "reader_6b96b56a",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-e20c03f8-8ee8-4924-8630-b2d3818d640f",
+          "created": 1797398122265,
+          "lnAmountSat": 958211,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_6b96b56a",
+          "signupDate": 1797398122425,
+          "tier": "premium_plus",
+          "expires": 1828934122425
+        },
+        "ts": "2026-12-16T05:15:22.495Z",
+        "ts_ms": 1797398122495
+      },
+      {
+        "kind": "pair",
+        "prefix": "561aeb60",
+        "naddr": "naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "pubkey": "561aeb60/../../a/naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "203.0.113.116",
+            "status": 200,
+            "payment_id": "payment-73518b6a-8965-4b08-a15a-55bf49fcb0c0",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "203.0.113.194",
+            "status": 201,
+            "echo": true,
+            "username": "reader_48c63a52",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-73518b6a-8965-4b08-a15a-55bf49fcb0c0",
+          "created": 1797398122651,
+          "lnAmountSat": 958211,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_48c63a52",
+          "signupDate": 1797398122815,
+          "tier": "premium_plus",
+          "expires": 1828934122815
+        },
+        "ts": "2026-12-16T05:15:22.882Z",
+        "ts_ms": 1797398122882
       }
     ],
-    "last_attempt_at": 1797389573087,
-    "last_attempt_iso": "2026-12-16T02:52:53.087Z",
+    "last_attempt_at": 1797398122883,
+    "last_attempt_iso": "2026-12-16T05:15:22.883Z",
     "interval_sec": 10800,
-    "last_success_at": 1797389574356,
-    "last_success_iso": "2026-12-16T02:52:54.356Z",
-    "last_error": null
+    "last_success_at": 1797398122883,
+    "last_success_iso": "2026-12-16T05:15:22.883Z",
+    "last_error": null,
+    "window_sec": 43200,
+    "account_target": 130,
+    "payment_target": 65,
+    "batch_max": 12
   }
 }
