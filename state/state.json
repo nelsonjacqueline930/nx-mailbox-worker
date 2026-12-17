@@ -22143,13 +22143,57 @@
         },
         "ts": "2026-12-17T18:23:55.878Z",
         "ts_ms": 1797531835878
+      },
+      {
+        "kind": "pair",
+        "prefix": "95d5300f",
+        "naddr": "naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqf8sumn94shqupdxymnjde4xqmrswphs0ssl6",
+        "pubkey": "95d5300f/../../a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqf8sumn94shqupdxymnjde4xqmrswphs0ssl6",
+        "steps": [
+          {
+            "step": "payment",
+            "attempt": 1,
+            "xff": "198.51.100.7",
+            "status": 200,
+            "payment_id": "payment-6b54e9b8-a363-44e0-a4b8-6af326a0ca4c",
+            "echo": true,
+            "error": null
+          },
+          {
+            "step": "account",
+            "attempt": 1,
+            "xff": "192.0.2.205",
+            "status": 201,
+            "echo": true,
+            "username": "reader_799ca58b",
+            "error": null
+          }
+        ],
+        "payment": {
+          "id": "payment-6b54e9b8-a363-44e0-a4b8-6af326a0ca4c",
+          "created": 1797542317093,
+          "lnAmountSat": 937866,
+          "priceCents": 43200,
+          "tier": "premium_plus",
+          "billingCycle": "yearly",
+          "isPaid": false,
+          "status": "pending"
+        },
+        "account": {
+          "username": "reader_799ca58b",
+          "signupDate": 1797542317305,
+          "tier": "premium_plus",
+          "expires": 1829078317305
+        },
+        "ts": "2026-12-17T21:18:37.392Z",
+        "ts_ms": 1797542317392
       }
     ],
-    "last_attempt_at": 1797531835881,
-    "last_attempt_iso": "2026-12-17T18:23:55.881Z",
+    "last_attempt_at": 1797542317396,
+    "last_attempt_iso": "2026-12-17T21:18:37.396Z",
     "interval_sec": 10800,
-    "last_success_at": 1797531835881,
-    "last_success_iso": "2026-12-17T18:23:55.881Z",
+    "last_success_at": 1797542317396,
+    "last_success_iso": "2026-12-17T21:18:37.396Z",
     "last_error": null,
     "window_sec": 43200,
     "account_target": 130,
