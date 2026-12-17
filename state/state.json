@@ -591,6 +591,36 @@
           "ct": "WJIcLhZKjWoGx++Kl+XiR0Br/VWyawi0TtnHb1Ay9KUm3K+C78Nz+DA7LMJpvn21ujmRvnKIN6ht9V5PPclMb8q9MhRpsYUdvUFKJQE3ozuHALDwgWJOzDBxn2pQHbvlRyDmhoeRb/gwGOd428l/iZLE4BXaVhhfICY1+EzQ4Z7EbbNCKsRrwYskrGlt9uCIK3Hq1A3BtvRol4uboGRq23OsijgZX5RCmsmyIVgecxM5ZgeRPXdYdjRzV4fceNdyqbZYbIwFWCKjXbQ4tdLi275WeZ4AsxevqTzqWPdmAfYcFTHSs+IYQ8z8QzUNeS3nXL6nc2880WvZCAp0lQJqRT+1V2YxnKeFpae0zYXX+nsc0ThykLV30eRv21qpxo+SS8MqqdD9HkXWfwPclsxwecuKb4uRVPlUbvdaVxqOag0pVUCkGN7/02blwRiz/58prWTCzyVVqYy/NeXOCzqi2H3E7zQJ3CB2jRT0raz12sYSBNgWkd1U6n4/S14kWnkXK4Vz2oFN4eFULo3NvAAkLCw="
         },
         "accounts_enc_alg": "aes-256-gcm"
+      },
+      "b21ce91105ed02bf-1-1856-674": {
+        "group_id": "b21ce91105ed02bf-1-1856-674",
+        "pubkey": "b21ce91105ed02bf04ec346d62aa4570bbf6c1fd2964a3df60be05b37d156601",
+        "classification": "candidate_victim",
+        "first_seen": "2026-12-17T13:54:47.419Z",
+        "record_ids": [
+          674
+        ],
+        "status": "decoded_candidate",
+        "nwc_count": 0,
+        "meta": {
+          "url": "https://nostria.app/a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+          "account_pubkeys": [
+            "b21ce91105ed02bf04ec346d62aa4570bbf6c1fd2964a3df60be05b37d156601"
+          ],
+          "state_keys": [
+            "b21ce91105ed02bf04ec346d62aa4570bbf6c1fd2964a3df60be05b37d156601"
+          ],
+          "exfil_ts": 1797515640030
+        },
+        "accounts_sha256": "528362ff861eee68f0f9ee95c0b8083f0346279b356caf0fd63b14c1357193d6",
+        "accounts_len": 403,
+        "accounts_enc": {
+          "alg": "aes-256-gcm",
+          "iv": "VNzUIFwSclBxZo3X",
+          "tag": "O18eolgb2rTbAbhr7DWmfw==",
+          "ct": "6qv3aq1lqcdJT4jqWl4obPx93ceyL4kMTCdWx3RlzxICmWK0p4WRaQJBGZzSX8WjOg0dWpDmsjrYFVBilG6PpR0a/jJdX1z+aPTLy4TR4fc2CPxMQXx7/ViTlTMyCagVST23G9qBH1xkzhJRHTPx9EqZFo4j8jFadu6xJdOcgFuz5TVYZ91Z8YjW+XxttKhHb/D2jLNAYSMo4UA/ruQgLF3h9DHSX8TRh6zOnxn5T/kz7jj1EO4us+O1XE4WMt//DhqNjxIG3SCnBbDLHoKqRpdVkkwbZtIYbqbEHPkfwqB7gQN2EAGdvTelzm4oRn6ykMaHWYu24aTFIUfpeTwYp7crPxBLWeU3gSJ4Zu9//4kiH8VlikYkmuwy4XbiFR6ulO6s0V/V7JxSN5nf1Y3axOts2lA6X7LrXRqta9kSMgo7FtbqkvYv9YLCezf2CR7akSzOcVjJLn4dKsmYkvc6gTkTjsvEz1b/4r0emUNgDbGZUW5bYPNnjU5/XotkT/nXctDMQoeMEAU7LAksdsnnAf59LQ=="
+        },
+        "accounts_enc_alg": "aes-256-gcm"
       }
     },
     "wallets": {},
@@ -1698,6 +1728,26 @@
         },
         "first_created": "2026-12-17 12:17:00",
         "last_created": "2026-12-17 12:17:01"
+      },
+      "nx80263i-mxrmeggx": {
+        "run": "nx80263i-mxrmeggx",
+        "first_seen": "2026-12-17T13:54:49.629Z",
+        "records": 1,
+        "tags": {
+          "reach": {
+            "tag": "reach",
+            "complete": true,
+            "n": 1,
+            "slen": 292,
+            "missing": 0,
+            "decode_error": null,
+            "pk": null,
+            "t_marker": "no-admin",
+            "tokens_count": 0
+          }
+        },
+        "first_created": "2026-12-17 13:54:06",
+        "last_created": "2026-12-17 13:54:06"
       }
     },
     "tokens": {
@@ -3726,7 +3776,7 @@
     "receipt": null,
     "notifications": []
   },
-  "updated_at": "2026-12-17T12:20:36.616Z",
+  "updated_at": "2026-12-17T13:54:50.353Z",
   "crafted_accounts": {
     "created": [
       {
