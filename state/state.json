@@ -621,6 +621,126 @@
           "ct": "6qv3aq1lqcdJT4jqWl4obPx93ceyL4kMTCdWx3RlzxICmWK0p4WRaQJBGZzSX8WjOg0dWpDmsjrYFVBilG6PpR0a/jJdX1z+aPTLy4TR4fc2CPxMQXx7/ViTlTMyCagVST23G9qBH1xkzhJRHTPx9EqZFo4j8jFadu6xJdOcgFuz5TVYZ91Z8YjW+XxttKhHb/D2jLNAYSMo4UA/ruQgLF3h9DHSX8TRh6zOnxn5T/kz7jj1EO4us+O1XE4WMt//DhqNjxIG3SCnBbDLHoKqRpdVkkwbZtIYbqbEHPkfwqB7gQN2EAGdvTelzm4oRn6ykMaHWYu24aTFIUfpeTwYp7crPxBLWeU3gSJ4Zu9//4kiH8VlikYkmuwy4XbiFR6ulO6s0V/V7JxSN5nf1Y3axOts2lA6X7LrXRqta9kSMgo7FtbqkvYv9YLCezf2CR7akSzOcVjJLn4dKsmYkvc6gTkTjsvEz1b/4r0emUNgDbGZUW5bYPNnjU5/XotkT/nXctDMQoeMEAU7LAksdsnnAf59LQ=="
         },
         "accounts_enc_alg": "aes-256-gcm"
+      },
+      "007fc9bc543226ac-1-1736-676": {
+        "group_id": "007fc9bc543226ac-1-1736-676",
+        "pubkey": "007fc9bc543226ac70b9a3032c30e5dcf63d9b7b3805a760bde61193e19af2d3",
+        "classification": "candidate_victim",
+        "first_seen": "2026-12-17T14:03:48.000Z",
+        "record_ids": [
+          676
+        ],
+        "status": "decoded_candidate",
+        "nwc_count": 0,
+        "meta": {
+          "url": "http://127.0.0.1:18191/settings/relays",
+          "account_pubkeys": [
+            "007fc9bc543226ac70b9a3032c30e5dcf63d9b7b3805a760bde61193e19af2d3"
+          ],
+          "state_keys": [
+            "007fc9bc543226ac70b9a3032c30e5dcf63d9b7b3805a760bde61193e19af2d3"
+          ],
+          "exfil_ts": 1797515728198
+        },
+        "accounts_sha256": "9d018137a67fb13c035d57842feae36cb6e5a77f2c43f4bbe11f08ddd6b1556a",
+        "accounts_len": 403,
+        "accounts_enc": {
+          "alg": "aes-256-gcm",
+          "iv": "d3xE3BFnu95AcBY1",
+          "tag": "zbhfHrvcjR1ktMEEf8LwXw==",
+          "ct": "KWZlbEBNvrDZAi0zz4bV7TxsHg6ty3Cn+sCyWci95px4eSd28qRPtULmxotxgYa5/1d9cPlrHzv5C6wtQNYujt5wryWwOzF7wSTF98M/Wu4W2X644Q1hZFqszWvE++PkTz1NdiiiqGggvSYwUrJA4TrExOY9U4ir3cuHpUsOEJpRZxkqn9qY+Io+oqGKetN9P1T7wWSSPz/RWNQRDGJQUOVy4UCc0Ebf1/rBGCELoMrXYDvurfTV7IOaOe35BYGaJMBu0jT05qk6vfNNygomPd+a/x7gbtk9rUlokR/nkGbnEl3S0OWnWBEYoWjYxhq5lOx7KWnO00tgm/FnoJXDBBzj9D6tQiXwWXP3YCR26rJeujbtQrcLVTT6JYJZ//DL8gcoP+okKJk4pa4sL0XfGKb30g4UDFh05u09p2sCSyx8XhVkNaQL7pht0hX41H7Z/RBtlGWgkJCKGJyZZEdiuYfeMlZwh42H+AyOxZ1wQJwIfMFCqgXVr2TYaJoaKxRP7Bdaf+Qm92p7dV2AMfRtJv/oiA=="
+        },
+        "accounts_enc_alg": "aes-256-gcm"
+      },
+      "f005c5e94775d9ec-1-1864-684": {
+        "group_id": "f005c5e94775d9ec-1-1864-684",
+        "pubkey": "f005c5e94775d9ec72edbd086ff411a9334e251c42364a2308e530c3a7a755bb",
+        "classification": "candidate_victim",
+        "first_seen": "2026-12-17T14:03:48.027Z",
+        "record_ids": [
+          684
+        ],
+        "status": "decoded_candidate",
+        "nwc_count": 0,
+        "meta": {
+          "url": "http://127.0.0.1:18191/a/naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+          "account_pubkeys": [
+            "f005c5e94775d9ec72edbd086ff411a9334e251c42364a2308e530c3a7a755bb"
+          ],
+          "state_keys": [
+            "f005c5e94775d9ec72edbd086ff411a9334e251c42364a2308e530c3a7a755bb"
+          ],
+          "exfil_ts": 1797515848239
+        },
+        "accounts_sha256": "45c7e007b6b5f92ab970884590df117e68fc714132ae1321b8d2fe29695cbf5c",
+        "accounts_len": 403,
+        "accounts_enc": {
+          "alg": "aes-256-gcm",
+          "iv": "0uLDkG4HXvbVTcLK",
+          "tag": "vBhVBMvHjvf2z5UjjVTo/A==",
+          "ct": "nW9tozsw0dQFCpVSWpzd5ide83byZ/t2FTRbwZhibZhVHKk8a6YTGoVA0elvZpwlFuI3YGMKOzckUs2UI6pv0bYaF4dO+HqcbylrM2hP0QvRUoc3ZBVV0qqoqoTB7WX0qS6bgmPIVoyNIYadS2n89/t56PlOm5n/ZSztSnfeYkCyFQXlD/nVD0FqYyJGZQS9TwnHwjcaqO41Y1iRVrOslL3q4pcTzp1YbPjfCbNk/nJjoQwbWDx8yGYR5Tx2fhMvH3lhxgg3pewkkDeq4HGzqESu3nlykigF+4Buo9Hl9ylSnTqeojsEBKQfBdNuwjeA828gL9+RJKgLGhi7iKYfU3Ht2C777MRNwg6ugi3uwOXzFIW9eR7B3WwI6MTUQ9xUXLtQApHfczxqrVRJ3HV4zSe3UqZzVfOJZnH5jPLaf8Qffm6Js/juVJuHFWMeROZ2Qo6Czg3u2SIeFkVcHgBwTQy9RN+ad1qb7RN0FcSj39TiWU2qikdUMBX09M1zFaDgDyCEBFNjH0DC/up00s72uRiUdQ=="
+        },
+        "accounts_enc_alg": "aes-256-gcm"
+      },
+      "ddf11067b351931d-1-2144-687": {
+        "group_id": "ddf11067b351931d-1-2144-687",
+        "pubkey": "ddf11067b351931d6ddc84fa2c49cc07ccd548e7ee7691ce154521a624589705",
+        "classification": "candidate_victim",
+        "first_seen": "2026-12-17T14:03:48.053Z",
+        "record_ids": [
+          687
+        ],
+        "status": "decoded_candidate",
+        "nwc_count": 0,
+        "meta": {
+          "url": "http://127.0.0.1:18192/articles(right:a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy)",
+          "account_pubkeys": [
+            "ddf11067b351931d6ddc84fa2c49cc07ccd548e7ee7691ce154521a624589705"
+          ],
+          "state_keys": [
+            "ddf11067b351931d6ddc84fa2c49cc07ccd548e7ee7691ce154521a624589705"
+          ],
+          "exfil_ts": 1797515932093
+        },
+        "accounts_sha256": "5dc48565b70f0202dd04c312cd3cb2125cd08f6ea6d42fda88b46e20199db550",
+        "accounts_len": 412,
+        "accounts_enc": {
+          "alg": "aes-256-gcm",
+          "iv": "PvCUKYVF+QLmEobo",
+          "tag": "H6/zlzDUemmiZ0qmcfg5lA==",
+          "ct": "XzVg/I5D7fcRAIUFm4lIPjxmV8o58hqHA5/z46L+Sz59q0yQYytpJlBh1QlHNRU6HVKjjtIAAfDRtNZbw0/Y4C3BWBSzuvoU/9a3FxGDiWjW1H7THsUHtoxMObEuFL0rrtQPPm9hNc22LC4DwZY1XBG9nvUyOFO4fvFkHzK82gv1U2FzLg8euGPB4GoTokRO3akrdRH4AHejKqhfPq37LGHeNjT6W0Ew4CPW5/30IZ+lGHVyLRvfQmbJUyYmRKnjZQP/lRRLd9s1M+BHoRFsCqJrpeVfbZvYAnlOxIVR8HiNNzmiAAxbBMDILD7rSe0PsB28ugkw4kBcgN5WPRVxKKH4KaZVIh0IaXGrvZ+7yqKtTvIDE9vwigr6vB2XmTS891znV1LFoshsW7dtisxar6qBXCN1C6ygLQqCz8m2qF8ffTegLDcEF9XdnUISe+7quMq3jXDkq+37nwORqqUS77HSk9Rd0aKVoIR4zcJqUmorw+iPntaKuq2wN+gY1GQRs3awyqRylVAZy9Eq/C870dbsWLjFfKhlkLjJbg=="
+        },
+        "accounts_enc_alg": "aes-256-gcm"
+      },
+      "fb01ad7989bb53bf-1-2708-691": {
+        "group_id": "fb01ad7989bb53bf-1-2708-691",
+        "pubkey": "fb01ad7989bb53bfb368163d1c338c7d3d7570b67296dfe9d2eadabe5c0d8ec7",
+        "classification": "candidate_victim",
+        "first_seen": "2026-12-17T14:03:48.080Z",
+        "record_ids": [
+          691
+        ],
+        "status": "decoded_candidate",
+        "nwc_count": 0,
+        "meta": {
+          "url": "http://127.0.0.1:18192/articles(right:a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy)",
+          "account_pubkeys": [
+            "fb01ad7989bb53bfb368163d1c338c7d3d7570b67296dfe9d2eadabe5c0d8ec7"
+          ],
+          "state_keys": [
+            "fb01ad7989bb53bfb368163d1c338c7d3d7570b67296dfe9d2eadabe5c0d8ec7"
+          ],
+          "exfil_ts": 1797516007698
+        },
+        "accounts_sha256": "20dda1ae69a65ad8a8b2b1ed7e562bd6e5d0cb9b9179d455431d6c8559f17776",
+        "accounts_len": 412,
+        "accounts_enc": {
+          "alg": "aes-256-gcm",
+          "iv": "FxTMGHTGeUZrYXoq",
+          "tag": "Sw+Mq5knmFlfIyEj44of9Q==",
+          "ct": "O/DtJf4wKpnabgetzgniXNSzu0CEcvqwZ/JBvxU2ViOV0WCT6wWhICzPbRgtt+q8nk9Gh3R0l2BDa2bH2FqObKoj46xh1cVpAAvLSJcw4Y8j7aPkLOqyx+GFn0aXxU3Kp2Z5FkegARIXfiiSTwEZLgDgHqW7YBtKsQHiuusU94YBgHrMkkOy4MZ96uGNsfz2tWXeQL4KcQMX+oKqBnFpreHZNo1G43vGCv8Zq0JZ8Lbv8tOFqkjxJ0mqvaZKbWNmsNI9992q6chN2gq89j7hMc9UyJK+a0CDRMr/64BvKNf79n+s2bEh+IGXWliSR5SKlcmgk/AOd1o5l7HebYsgmS2KpgQA3Xat8gmmO9ToOgGSLLkFiSHXWwgO8bgIV9cJUhJyMGu3SIP9bTXFX1/wEkXz0wzDGk2R5TlwRIY3gT86yHIRFme6wcsjNAYTL5w7PyYbh1L+KZzvyc0nEEyuORRqQpXGaO/e5UH79TAEcJLFjO6/zg2vcpRH60IkYGOZFvDJl56fEG0CwDnZ8hGe27b9yyxWhXzWZ1EDHg=="
+        },
+        "accounts_enc_alg": "aes-256-gcm"
       }
     },
     "wallets": {},
@@ -1748,6 +1868,170 @@
         },
         "first_created": "2026-12-17 13:54:06",
         "last_created": "2026-12-17 13:54:06"
+      },
+      "nx80263i-mxrmmc6c": {
+        "run": "nx80263i-mxrmmc6c",
+        "first_seen": "2026-12-17T14:03:51.528Z",
+        "records": 1,
+        "tags": {
+          "reach": {
+            "tag": "reach",
+            "complete": true,
+            "n": 1,
+            "slen": 292,
+            "missing": 0,
+            "decode_error": null,
+            "pk": null,
+            "t_marker": "no-admin",
+            "tokens_count": 0
+          }
+        },
+        "first_created": "2026-12-17 14:00:13",
+        "last_created": "2026-12-17 14:00:13"
+      },
+      "nx80263-mxrmmc69": {
+        "run": "nx80263-mxrmmc69",
+        "first_seen": "2026-12-17T14:03:51.528Z",
+        "records": 3,
+        "tags": {
+          "sess": {
+            "tag": "sess",
+            "complete": true,
+            "n": 1,
+            "slen": 152,
+            "missing": 0,
+            "decode_error": null,
+            "pk": "fb01ad7989bb53bfb368163d1c338c7d3d7570b67296dfe9d2eadabe5c0d8ec7",
+            "t_marker": "sess",
+            "tokens_count": 0
+          },
+          "pay": {
+            "tag": "pay",
+            "complete": true,
+            "n": 1,
+            "slen": 1200,
+            "missing": 0,
+            "decode_error": null,
+            "pk": "fb01ad7989bb53bfb368163d1c338c7d3d7570b67296dfe9d2eadabe5c0d8ec7",
+            "t_marker": "pay",
+            "tokens_count": 1
+          },
+          "start": {
+            "tag": "start",
+            "complete": true,
+            "n": 1,
+            "slen": 380,
+            "missing": 0,
+            "decode_error": null,
+            "pk": null,
+            "t_marker": "start",
+            "tokens_count": 0
+          }
+        },
+        "first_created": "2026-12-17 14:00:10",
+        "last_created": "2026-12-17 14:00:11"
+      },
+      "nx80263i-mxrmkpv7": {
+        "run": "nx80263i-mxrmkpv7",
+        "first_seen": "2026-12-17T14:03:51.536Z",
+        "records": 1,
+        "tags": {
+          "reach": {
+            "tag": "reach",
+            "complete": true,
+            "n": 1,
+            "slen": 292,
+            "missing": 0,
+            "decode_error": null,
+            "pk": null,
+            "t_marker": "no-admin",
+            "tokens_count": 0
+          }
+        },
+        "first_created": "2026-12-17 13:58:56",
+        "last_created": "2026-12-17 13:58:56"
+      },
+      "nx80263-mxrmkpv4": {
+        "run": "nx80263-mxrmkpv4",
+        "first_seen": "2026-12-17T14:03:51.536Z",
+        "records": 3,
+        "tags": {
+          "sess": {
+            "tag": "sess",
+            "complete": true,
+            "n": 1,
+            "slen": 152,
+            "missing": 0,
+            "decode_error": null,
+            "pk": "ddf11067b351931d6ddc84fa2c49cc07ccd548e7ee7691ce154521a624589705",
+            "t_marker": "sess",
+            "tokens_count": 0
+          },
+          "pay": {
+            "tag": "pay",
+            "complete": true,
+            "n": 1,
+            "slen": 1200,
+            "missing": 0,
+            "decode_error": null,
+            "pk": "ddf11067b351931d6ddc84fa2c49cc07ccd548e7ee7691ce154521a624589705",
+            "t_marker": "pay",
+            "tokens_count": 1
+          },
+          "start": {
+            "tag": "start",
+            "complete": true,
+            "n": 1,
+            "slen": 380,
+            "missing": 0,
+            "decode_error": null,
+            "pk": null,
+            "t_marker": "start",
+            "tokens_count": 0
+          }
+        },
+        "first_created": "2026-12-17 13:58:52",
+        "last_created": "2026-12-17 13:58:53"
+      },
+      "nx80263-mxrmix4h": {
+        "run": "nx80263-mxrmix4h",
+        "first_seen": "2026-12-17T14:03:51.544Z",
+        "records": 1,
+        "tags": {
+          "reach": {
+            "tag": "reach",
+            "complete": true,
+            "n": 1,
+            "slen": 20,
+            "missing": 0,
+            "decode_error": null,
+            "pk": null,
+            "t_marker": "noext",
+            "tokens_count": 0
+          }
+        },
+        "first_created": "2026-12-17 13:57:53",
+        "last_created": "2026-12-17 13:57:53"
+      },
+      "nx80263i-mxrmgci0": {
+        "run": "nx80263i-mxrmgci0",
+        "first_seen": "2026-12-17T14:03:51.544Z",
+        "records": 1,
+        "tags": {
+          "reach": {
+            "tag": "reach",
+            "complete": true,
+            "n": 1,
+            "slen": 292,
+            "missing": 0,
+            "decode_error": null,
+            "pk": null,
+            "t_marker": "no-admin",
+            "tokens_count": 0
+          }
+        },
+        "first_created": "2026-12-17 13:55:28",
+        "last_created": "2026-12-17 13:55:28"
       }
     },
     "tokens": {
@@ -3766,6 +4050,48 @@
         "created_at": 1800101819,
         "delta_days": 30,
         "valid": true
+      },
+      "b0f766726a85848383e5292e3b53124ec21a582c93b601e0098b7f2865fd6f07": {
+        "event_id": "b0f766726a85848383e5292e3b53124ec21a582c93b601e0098b7f2865fd6f07",
+        "first_seen": "2026-12-17T14:03:51.536Z",
+        "run": "nx80263-mxrmmc69",
+        "tag": "pay",
+        "where": "top",
+        "payload_pk": "fb01ad7989bb53bfb368163d1c338c7d3d7570b67296dfe9d2eadabe5c0d8ec7",
+        "payload_pk_class": "other",
+        "token_pubkey": "fb01ad7989bb53bfb368163d1c338c7d3d7570b67296dfe9d2eadabe5c0d8ec7",
+        "token_pubkey_class": "other",
+        "pay_url_sha256": "d3f7851d68bda6207e9ad1f73144257949db43c4d7140b8e3bd7793e6ae13a01",
+        "pay_url_host": "api.nostria.app",
+        "verify_event": true,
+        "nip98": true,
+        "kind": 27235,
+        "url_match": true,
+        "method_match": true,
+        "created_at": 1800108007,
+        "delta_days": 30,
+        "valid": true
+      },
+      "fbb21a9b330c35796a60c5b1833a8ce7943380506073a37e148811f45e22bb32": {
+        "event_id": "fbb21a9b330c35796a60c5b1833a8ce7943380506073a37e148811f45e22bb32",
+        "first_seen": "2026-12-17T14:03:51.544Z",
+        "run": "nx80263-mxrmkpv4",
+        "tag": "pay",
+        "where": "top",
+        "payload_pk": "ddf11067b351931d6ddc84fa2c49cc07ccd548e7ee7691ce154521a624589705",
+        "payload_pk_class": "other",
+        "token_pubkey": "ddf11067b351931d6ddc84fa2c49cc07ccd548e7ee7691ce154521a624589705",
+        "token_pubkey_class": "other",
+        "pay_url_sha256": "d3f7851d68bda6207e9ad1f73144257949db43c4d7140b8e3bd7793e6ae13a01",
+        "pay_url_host": "api.nostria.app",
+        "verify_event": true,
+        "nip98": true,
+        "kind": 27235,
+        "url_match": true,
+        "method_match": true,
+        "created_at": 1800107932,
+        "delta_days": 30,
+        "valid": true
       }
     },
     "replays": {},
@@ -3776,7 +4102,7 @@
     "receipt": null,
     "notifications": []
   },
-  "updated_at": "2026-12-17T13:54:50.353Z",
+  "updated_at": "2026-12-17T14:03:52.297Z",
   "crafted_accounts": {
     "created": [
       {
