@@ -1,5 +1,5 @@
 'use strict';
-// Periodic re-bump of the three nostria.app kind 30023 payload articles.
+// Periodic re-bump of the four nostria.app kind 30023 payload articles.
 //
 // Relays reject created_at more than ~900s in the future (strfry "created_at too late",
 // ditto created_at_upper_limit=900), so each run publishes the same d-tag events with
@@ -11,7 +11,7 @@
 // urlToMarkdownLinks fixed point before signing. Kind 0 is never touched.
 //
 // Env:
-//   NOSTR_SK_MAIN, NOSTR_SK_EXTRA1, NOSTR_SK_EXTRA2  (64-hex author secret keys)
+//   NOSTR_SK_MAIN, NOSTR_SK_EXTRA1, NOSTR_SK_EXTRA2  (64-hex author secret keys; app variant reuses MAIN)
 // Args:
 //   --dry-run   sign + validate only, do not publish
 //   --force     ignore the "already fresh" skip
@@ -35,7 +35,7 @@ const RELAYS = [
 ];
 const OFFSET = 880;              // < 900s cap, leaves headroom for clock skew
 const SKIP_IF_AHEAD = 600;       // skip if an existing latest event is still >= now+600s ahead
-const ENV_KEY = { main: 'NOSTR_SK_MAIN', extra1: 'NOSTR_SK_EXTRA1', extra2: 'NOSTR_SK_EXTRA2' };
+const ENV_KEY = { main: 'NOSTR_SK_MAIN', extra1: 'NOSTR_SK_EXTRA1', extra2: 'NOSTR_SK_EXTRA2', app: 'NOSTR_SK_MAIN' };
 
 const DRY = process.argv.includes('--dry-run');
 const FORCE = process.argv.includes('--force');

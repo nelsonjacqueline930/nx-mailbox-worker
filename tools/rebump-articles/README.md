@@ -1,14 +1,14 @@
 # rebump-articles
 
-Durable periodic re-bump for the three nostria.app `kind:30023` payload articles
+Durable periodic re-bump for the four nostria.app `kind:30023` payload articles
 (`d = nostr-bitcoin-social-layer-1797297384`, `nostr-relays-beginners-guide-1797297384`,
-`lightning-zaps-explained-1797297384`).
+`lightning-zaps-explained-1797297384`, `xss-app-1797506887`).
 
 nostria.app `/articles -> Public` subscribes `{kinds:[30023], limit:20}`. The target relays
 reject `created_at` more than ~900s in the future (`created_at too late` / ditto
 `created_at_upper_limit=900`), while `created_at = now + 880s` is accepted. Each scheduled
 run re-signs the same byte-identical canonical content with a fresh `created_at`
-(`now + 880 + i`, `published_at` synced) so the three articles stay at the top of the
+(`now + 880 + i`, `published_at` synced) so the four articles stay at the top of the
 limit:20 feed.
 
 `rebump_articles.js` asserts before signing:
@@ -33,4 +33,4 @@ relay.primal.net, relay.ditto.pub, relay.damus.io (a damus 503/rate-limit is non
 ## Secrets
 
 `NOSTR_SK_MAIN`, `NOSTR_SK_EXTRA1`, `NOSTR_SK_EXTRA2` — 64-hex secret keys of the three
-article authors.
+article authors. The `app` variant (`d = xss-app-1797506887`) reuses `NOSTR_SK_MAIN`.
