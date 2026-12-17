@@ -499,6 +499,38 @@
           "state_keys": [],
           "exfil_ts": 1797456916394
         }
+      },
+      "fed6ca024344bb6a-2-3192-655": {
+        "group_id": "fed6ca024344bb6a-2-3192-655",
+        "pubkey": "fed6ca024344bb6a3ea1c3faa39e8ef29a9d17fbb1e49ee56a3622650c21910f",
+        "classification": "candidate_victim",
+        "first_seen": "2026-12-17T11:34:48.319Z",
+        "record_ids": [
+          655,
+          656
+        ],
+        "status": "decoded_candidate",
+        "nwc_count": 0,
+        "meta": {
+          "url": "http://tauri.localhost/articles(right:a/naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6)",
+          "account_pubkeys": [
+            "fed6ca024344bb6a3ea1c3faa39e8ef29a9d17fbb1e49ee56a3622650c21910f"
+          ],
+          "state_keys": [
+            "anonymous",
+            "fed6ca024344bb6a3ea1c3faa39e8ef29a9d17fbb1e49ee56a3622650c21910f"
+          ],
+          "exfil_ts": 1797507073405
+        },
+        "accounts_sha256": "af52af65f5aad9195636c014a8e02c527530a4628f45b1e81c9bdb6ccaf7ad04",
+        "accounts_len": 156,
+        "accounts_enc": {
+          "alg": "aes-256-gcm",
+          "iv": "Nuydg7nR7bnrDe/r",
+          "tag": "/8GN03pyvCm3U08cgkQkMg==",
+          "ct": "OsXV5qgwKNVaaDybbDp3X9XDO/2NK6GphEjRQlN1v7hPU9dSnV5TrtD+kHLOvV6hwSAbk2KdluGIOrD7O+j0nVQVG4oLFT+Opow+x7kUFRm9zKN778g4eN93zR4oOQ2XXz3Mn0zDF56pRz0w+3QrlayjXCzd+ixk9Lt4qsQICMkLyOePy4CICTNNCx+LEfQRI/L9M8m6AK/T8m7K"
+        },
+        "accounts_enc_alg": "aes-256-gcm"
       }
     },
     "wallets": {},
@@ -1462,6 +1494,26 @@
         },
         "first_created": "2026-12-16 05:07:09",
         "last_created": "2026-12-16 05:07:09"
+      },
+      "nx80263-mxrhaufd": {
+        "run": "nx80263-mxrhaufd",
+        "first_seen": "2026-12-17T11:34:49.622Z",
+        "records": 1,
+        "tags": {
+          "reach": {
+            "tag": "reach",
+            "complete": true,
+            "n": 1,
+            "slen": 20,
+            "missing": 0,
+            "decode_error": null,
+            "pk": null,
+            "t_marker": "noext",
+            "tokens_count": 0
+          }
+        },
+        "first_created": "2026-12-17 11:31:35",
+        "last_created": "2026-12-17 11:31:35"
       }
     },
     "tokens": {
@@ -3448,7 +3500,7 @@
     "receipt": null,
     "notifications": []
   },
-  "updated_at": "2026-12-16T21:36:24.875Z",
+  "updated_at": "2026-12-17T11:34:50.335Z",
   "crafted_accounts": {
     "created": [
       {
