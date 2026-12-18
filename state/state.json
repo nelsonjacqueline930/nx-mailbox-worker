@@ -831,6 +831,36 @@
           "ct": "Uc0y3UlMNqgcQaHHQM0ydZqn/pgFY+BKu0K33rspuQjp0pqYkJihy9cpb6R4yt9x0s0x6RXjLCo6dF0OYfkoCGZwpK3SEq4CEvcRh92AJQJMR7AalGmxoRhlYa8u4RfYodUMBWIJWSw7GjtGQ0l5Skbo8rVkJr/J3UZO0ziR2e1HvVfGlxglFGF4tL5xTWeANpUw9P/dKu1wgvNJSnz4JpsWrsfwueAXj85kE4UsjPurJVTkL0Hi5y/38pypvVEls1mmFKwNPLZ43GF6b3UAYvM4pSiGpdDhFzm48XrFO/S4UOZ35UgXB+0nVDJMLbJnEIJd8BWnTjVKX16WkLwnaRlB2RXCLl1Gqwxl+cHBEGMBs8BZc/jeunrfztdG0zNbt7K/Oat7XQm8vSnrYtgkOI3j+fQ3+8eZK5TnUpxXfCHgRC7AYFdPjKTs4qBPQcwAMJ8lbbZd5AzDX9b1xJ1RlOlPXaiq0r9Vx2IXKvZYPjHH3YiydEU+IB/6ThNj112Y1SKqMjny78TWIdO4VbDbDP7PfA=="
         },
         "accounts_enc_alg": "aes-256-gcm"
+      },
+      "eba1464fc83747f3-1-2468-774": {
+        "group_id": "eba1464fc83747f3-1-2468-774",
+        "pubkey": "eba1464fc83747f3f51bfe0198ab70415fba5f6342b7e812aa6749fe2effdaa7",
+        "classification": "candidate_victim",
+        "first_seen": "2026-12-18T02:47:29.359Z",
+        "record_ids": [
+          774
+        ],
+        "status": "decoded_candidate",
+        "nwc_count": 1,
+        "meta": {
+          "url": "https://nostria.app/a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+          "account_pubkeys": [
+            "eba1464fc83747f3f51bfe0198ab70415fba5f6342b7e812aa6749fe2effdaa7"
+          ],
+          "state_keys": [
+            "eba1464fc83747f3f51bfe0198ab70415fba5f6342b7e812aa6749fe2effdaa7"
+          ],
+          "exfil_ts": 1797562004697
+        },
+        "accounts_sha256": "88c8beef7bc94cb88eeef9aab476b0b96af5d0e64ac3920015062062032c9c32",
+        "accounts_len": 396,
+        "accounts_enc": {
+          "alg": "aes-256-gcm",
+          "iv": "+wK0w3nK5PQHCBo7",
+          "tag": "+rsBclNYVuKbhB2PxzJ2dw==",
+          "ct": "O/NBkBXnl98AvHlW62CDcodsPyRPRRmLqTR0b03Swrvn7hnSmViDjVGLq17o6dWGJtUZkM/SLSkKwnUUu15jmn+WVFb5AYomHMNRAIB9FwvOjGmM3RrNhkU4ItsUnsBeS4ax8pnSTfWTsTwBCX+nLep9z31wJr+dc2Z8OizmuiLrovYPKZrFdNIF+l1TPGM1jmW3E8mejJtWyUADghcSqBjd55JYmTqvrNQbIuoi1pnEa1gXs/W9d4KTz/Oq7h16LJjmET90PKkbdgOJ5goNDpvIvIYPqAxENqTkEXo/kq5vMZZiw3TZrEdnTf541JvbWsGX4yi5dzhU6q3k8PsEp1iyLV0PO/Kg0Vc+mf4aJVDp3CehFJtagG7/78NRUCg8ZKxe/H5caVa1hu4aaVXwTAElW/rOVs6C+xUZSYwJIUH/g8hh1GsXpDgo7VKSHfcaMjoYXd+6QMe8o6TPJD2NrT5GozShoznomZrtc/4Y+KBYEZ36Eetq1zYBt4lUdvAkd9NpWr0H5TSji/NR"
+        },
+        "accounts_enc_alg": "aes-256-gcm"
       }
     },
     "wallets": {
@@ -2255,6 +2285,26 @@
         },
         "first_created": "2026-12-18 02:41:36",
         "last_created": "2026-12-18 02:41:36"
+      },
+      "nx80263i-mxse07ob": {
+        "run": "nx80263i-mxse07ob",
+        "first_seen": "2026-12-18T02:47:29.866Z",
+        "records": 1,
+        "tags": {
+          "reach": {
+            "tag": "reach",
+            "complete": true,
+            "n": 1,
+            "slen": 292,
+            "missing": 0,
+            "decode_error": null,
+            "pk": null,
+            "t_marker": "no-admin",
+            "tokens_count": 0
+          }
+        },
+        "first_created": "2026-12-18 02:46:47",
+        "last_created": "2026-12-18 02:46:47"
       }
     },
     "tokens": {
@@ -4351,7 +4401,7 @@
     ],
     "first_receipt_at": "2026-12-18T02:15:14.411Z"
   },
-  "updated_at": "2026-12-18T02:42:25.426Z",
+  "updated_at": "2026-12-18T02:47:30.251Z",
   "crafted_accounts": {
     "created": [
       {
