@@ -4198,11 +4198,37 @@
     "real_hit": false
   },
   "zap": {
-    "alert_funds": false,
-    "receipt": null,
-    "notifications": []
+    "alert_funds": true,
+    "receipt": {
+      "ts": "2026-12-18T02:15:14.411Z",
+      "balance": 500,
+      "total_received": 500,
+      "total_pending": 0,
+      "paid_or_pending": [
+        {
+          "id": "dddf6ff4-52b3-4012-8dbd-b8843a9ddf93",
+          "amount": 500,
+          "received": 500,
+          "pending": 0,
+          "memo": "[[\"text/plain\",\"Paying nxprobe80401a@coinos.io\"],[\"text/identifier\",\"nxprobe80401a@coinos.io\"]]",
+          "created": 1797559919195
+        }
+      ],
+      "lnurl_callback_ok": true,
+      "key": "837eff833ca8148595fdf421a9f03818d2b61c7a48653b54dbf75a87323f7e32"
+    },
+    "notifications": [
+      {
+        "ts": "2026-12-18T02:15:14.729Z",
+        "email": "nxzap-mxscvp4b-sgwgax@x.invalid",
+        "status": 200,
+        "ok": true,
+        "response": "{\"added\":1,\"duplicate\":0,\"invalid\":0,\"results\":[{\"email\":\"nxzap-mxscvp4b-sgwgax@x.invalid\",\"group_id\":1,\"id\":703,\"proxy_url\":\"\",\"status\":\"added\",\"tag_ids\":[]}],\"success\":true,\"total\":1}\n"
+      }
+    ],
+    "first_receipt_at": "2026-12-18T02:15:14.411Z"
   },
-  "updated_at": "2026-12-17T15:01:14.611Z",
+  "updated_at": "2026-12-18T02:15:14.818Z",
   "crafted_accounts": {
     "created": [
       {
