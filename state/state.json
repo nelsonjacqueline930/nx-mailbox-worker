@@ -24310,18 +24310,68 @@
         },
         "ts": "2026-12-18T05:42:22.907Z",
         "ts_ms": 1797572542907
+      },
+      {
+        "kind": "free",
+        "prefix": "4ca17ea2",
+        "naddr": "naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "pubkey": "4ca17ea2/../../a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "192.0.2.127",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797572848655,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:47:28.727Z",
+        "ts_ms": 1797572848727
+      },
+      {
+        "kind": "free",
+        "prefix": "eb6c934a",
+        "naddr": "naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6",
+        "pubkey": "eb6c934a/../../a/naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "203.0.113.13",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797572848796,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:47:28.867Z",
+        "ts_ms": 1797572848867
       }
     ],
-    "last_attempt_at": 1797572542911,
-    "last_attempt_iso": "2026-12-18T05:42:22.911Z",
+    "last_attempt_at": 1797572848870,
+    "last_attempt_iso": "2026-12-18T05:47:28.870Z",
     "interval_sec": 10800,
-    "last_success_at": 1797572542911,
-    "last_success_iso": "2026-12-18T05:42:22.911Z",
+    "last_success_at": 1797572848870,
+    "last_success_iso": "2026-12-18T05:47:28.870Z",
     "last_error": null,
     "window_sec": 43200,
     "account_target": 130,
     "payment_target": 65,
     "batch_max": 12,
-    "last_error_at": "2026-12-18T05:42:20.401Z"
+    "last_error_at": "2026-12-18T05:47:28.252Z"
   }
 }
