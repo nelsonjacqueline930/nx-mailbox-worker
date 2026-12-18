@@ -24360,18 +24360,318 @@
         },
         "ts": "2026-12-18T05:47:28.867Z",
         "ts_ms": 1797572848867
+      },
+      {
+        "kind": "free",
+        "prefix": "f3013167",
+        "naddr": "naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqf8sumn94shqupdxymnjde4xqmrswphs0ssl6",
+        "pubkey": "f3013167/../../a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqf8sumn94shqupdxymnjde4xqmrswphs0ssl6",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "198.51.100.69",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797573186690,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:53:06.753Z",
+        "ts_ms": 1797573186753
+      },
+      {
+        "kind": "free",
+        "prefix": "78627f1f",
+        "naddr": "naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "pubkey": "78627f1f/../../a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "192.0.2.58",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797573186822,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:53:06.881Z",
+        "ts_ms": 1797573186881
+      },
+      {
+        "kind": "free",
+        "prefix": "be17592a",
+        "naddr": "naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqf8sumn94shqupdxymnjde4xqmrswphs0ssl6",
+        "pubkey": "be17592a/../../a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqf8sumn94shqupdxymnjde4xqmrswphs0ssl6",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "192.0.2.78",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797573186951,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:53:07.013Z",
+        "ts_ms": 1797573187013
+      },
+      {
+        "kind": "free",
+        "prefix": "f984f18e",
+        "naddr": "naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "pubkey": "f984f18e/../../a/naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "192.0.2.15",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797573187083,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:53:07.145Z",
+        "ts_ms": 1797573187145
+      },
+      {
+        "kind": "free",
+        "prefix": "b70a9164",
+        "naddr": "naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqf8sumn94shqupdxymnjde4xqmrswphs0ssl6",
+        "pubkey": "b70a9164/../../a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqf8sumn94shqupdxymnjde4xqmrswphs0ssl6",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "203.0.113.151",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797573187211,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:53:07.271Z",
+        "ts_ms": 1797573187271
+      },
+      {
+        "kind": "free",
+        "prefix": "4508e76f",
+        "naddr": "naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "pubkey": "4508e76f/../../a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "203.0.113.146",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797573187338,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:53:07.392Z",
+        "ts_ms": 1797573187392
+      },
+      {
+        "kind": "free",
+        "prefix": "36337332",
+        "naddr": "naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "pubkey": "36337332/../../a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqjkummnw3ez6cnfw33k76tw94ek7cmfv9kz6mrp09jhytf3xuunwv3exuensdq4jg4hy",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "203.0.113.201",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797573187447,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:53:07.505Z",
+        "ts_ms": 1797573187505
+      },
+      {
+        "kind": "free",
+        "prefix": "d962450e",
+        "naddr": "naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "pubkey": "d962450e/../../a/naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "198.51.100.182",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797573187579,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:53:07.636Z",
+        "ts_ms": 1797573187636
+      },
+      {
+        "kind": "free",
+        "prefix": "1d095340",
+        "naddr": "naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "pubkey": "1d095340/../../a/naddr1qvzqqqr4gupzq32cryyd7n54lj55r7f5lvzz9x5daqhtw6t96949axwp02kmzyt6qqnkummnw3ez6un9d3shjuedvfjkw6twdejhyuedva6kjer995cnwwfhxgunwvecxs3sxyde",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "203.0.113.159",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797573187718,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:53:07.779Z",
+        "ts_ms": 1797573187779
+      },
+      {
+        "kind": "free",
+        "prefix": "35e86b46",
+        "naddr": "naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6",
+        "pubkey": "35e86b46/../../a/naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "203.0.113.252",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797573187834,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:53:07.891Z",
+        "ts_ms": 1797573187891
+      },
+      {
+        "kind": "free",
+        "prefix": "da1eb52b",
+        "naddr": "naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6",
+        "pubkey": "da1eb52b/../../a/naddr1qvzqqqr4gupzp60ax8nt27902yyfl0tk2350r9tarysyegqfhzz3vdqdlj9uxtjvqq3kc6t8dp6xu6twvukh5ctswvkk27rsd3skjmn9vsknzdeexuerjden8q6qrs5vs6",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "203.0.113.150",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797573187961,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:53:08.016Z",
+        "ts_ms": 1797573188016
+      },
+      {
+        "kind": "free",
+        "prefix": "adadcb35",
+        "naddr": "naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqf8sumn94shqupdxymnjde4xqmrswphs0ssl6",
+        "pubkey": "adadcb35/../../a/naddr1qvzqqqr4gupzqxt9nc88yhuwm56kuqzlyltwd22va0szdj3yrcpekrlc0wmd8z38qqf8sumn94shqupdxymnjde4xqmrswphs0ssl6",
+        "steps": [
+          {
+            "step": "account_free",
+            "attempt": 1,
+            "xff": "198.51.100.85",
+            "status": 201,
+            "echo": true,
+            "username": null,
+            "error": null
+          }
+        ],
+        "account": {
+          "username": null,
+          "signupDate": 1797573188105,
+          "tier": "free",
+          "expires": null
+        },
+        "ts": "2026-12-18T05:53:08.173Z",
+        "ts_ms": 1797573188173
       }
     ],
-    "last_attempt_at": 1797572848870,
-    "last_attempt_iso": "2026-12-18T05:47:28.870Z",
+    "last_attempt_at": 1797573188176,
+    "last_attempt_iso": "2026-12-18T05:53:08.176Z",
     "interval_sec": 10800,
-    "last_success_at": 1797572848870,
-    "last_success_iso": "2026-12-18T05:47:28.870Z",
+    "last_success_at": 1797573188176,
+    "last_success_iso": "2026-12-18T05:53:08.176Z",
     "last_error": null,
     "window_sec": 43200,
     "account_target": 130,
     "payment_target": 65,
     "batch_max": 12,
-    "last_error_at": "2026-12-18T05:47:28.252Z"
+    "last_error_at": "2026-12-18T05:53:06.330Z"
   }
 }
