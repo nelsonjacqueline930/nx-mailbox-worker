@@ -29662,16 +29662,16 @@
         "ts_ms": 1797640192762
       }
     ],
-    "last_attempt_at": 1797659944597,
-    "last_attempt_iso": "2026-12-19T05:59:04.597Z",
+    "last_attempt_at": 1797660253610,
+    "last_attempt_iso": "2026-12-19T06:04:13.610Z",
     "interval_sec": 10800,
     "last_success_at": 1797640192765,
     "last_success_iso": "2026-12-19T00:29:52.765Z",
-    "last_error": "payment step failed: [{\"step\":\"payment\",\"attempt\":1,\"xff\":\"203.0.113.250\",\"status\":500,\"payment_id\":null,\"echo\":false,\"error\":null}]",
+    "last_error": "payment step failed: [{\"step\":\"payment\",\"attempt\":1,\"xff\":\"198.51.100.72\",\"status\":500,\"payment_id\":null,\"echo\":false,\"error\":null}]",
     "window_sec": 43200,
     "account_target": 130,
     "payment_target": 65,
     "batch_max": 12,
-    "last_error_at": "2026-12-19T05:59:04.596Z"
+    "last_error_at": "2026-12-19T06:04:13.610Z"
   }
 }
